@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { APP_NAV } from "./nav";
 
 /** Bottom tab bar for the user app on phones. */
-export function MobileTabBar() {
+export function MobileTabBar({ prefetch }: { prefetch?: boolean }) {
   const path = usePathname();
   return (
     <nav
@@ -18,6 +18,7 @@ export function MobileTabBar() {
           return (
             <li key={href}>
               <Link
+                prefetch={prefetch}
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? "text-brand" : "text-muted"}`}

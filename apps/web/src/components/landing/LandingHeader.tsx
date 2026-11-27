@@ -33,12 +33,13 @@ export function LandingHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" aria-label="Uplora home" className="inline-flex min-h-11 shrink-0 items-center">
+        <Link prefetch={false} href="/" aria-label="Uplora home" className="inline-flex min-h-11 shrink-0 items-center">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV.map((l) => (
             <Link
+              prefetch={false}
               key={l.href}
               href={l.href}
               className="inline-flex min-h-11 items-center rounded-lg px-3 text-[13.5px] font-medium text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
@@ -51,7 +52,7 @@ export function LandingHeader() {
           <a href={LINKS.qieWallet} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "md", "px-3 sm:px-4")}>
             Get QIE Wallet
           </a>
-          <Link href="/quests" className={buttonClass("primary", "md", "px-3 sm:px-4")}>
+          <Link prefetch={false} href="/quests" className={buttonClass("primary", "md", "px-3 sm:px-4")}>
             Open app
           </Link>
         </div>

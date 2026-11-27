@@ -59,10 +59,10 @@ export default function Landing() {
               Launch verifiable quests, reward meaningful product usage, and measure the users who come back. Built for the QIE ecosystem.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/quests" className={buttonClass("primary", "lg")}>
+              <Link prefetch={false} href="/quests" className={buttonClass("primary", "lg")}>
                 Explore quests <ArrowRight className="size-4" aria-hidden />
               </Link>
-              <Link href="/dashboard/new" className={buttonClass("secondary", "lg")}>
+              <Link prefetch={false} href="/dashboard/new" className={buttonClass("secondary", "lg")}>
                 Launch a campaign
               </Link>
             </div>
@@ -230,10 +230,10 @@ export default function Landing() {
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-[15px] text-white/75">Set up a campaign in minutes, or start earning with a quest today.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/dashboard/new" className={buttonClass("secondary", "lg", "border-transparent hover:border-transparent hover:bg-lavender")}>
+              <Link prefetch={false} href="/dashboard/new" className={buttonClass("secondary", "lg", "border-transparent hover:border-transparent hover:bg-lavender")}>
                 Launch a campaign
               </Link>
-              <Link href="/quests" className={buttonClass("secondary", "lg", "border-white/20 bg-transparent text-white hover:bg-white/10 hover:border-white/40")}>
+              <Link prefetch={false} href="/quests" className={buttonClass("secondary", "lg", "border-white/20 bg-transparent text-white hover:bg-white/10 hover:border-white/40")}>
                 Explore quests
               </Link>
             </div>
@@ -241,7 +241,7 @@ export default function Landing() {
         </section>
       </main>
       <SiteFooter />
-      <MobileTabBar />
+      <MobileTabBar prefetch={false} />
     </>
   );
 }

@@ -63,7 +63,7 @@ export function SiteFooter() {
                       {l.label}
                     </a>
                   ) : (
-                    <Link href={l.href} className={linkCls}>
+                    <Link prefetch={false} href={l.href} className={linkCls}>
                       {l.label}
                     </Link>
                   )}
