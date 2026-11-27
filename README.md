@@ -2,7 +2,7 @@
 
 **Turn on-chain activity into real users.** Uplora is a performance-based user acquisition and retention platform for the QIE ecosystem. dApps fund quests in QUSDC, users complete real on-chain actions, and most of each reward is paid only when the user **comes back**.
 
-- Live app: _add Vercel URL_
+- Live app: https://uplora.vercel.app
 - Demo video: _add link_
 - Track: Consumer Apps & Social (alt: DeFi & Financial Infrastructure)
 
