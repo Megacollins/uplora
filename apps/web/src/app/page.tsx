@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowLeftRight,
   ArrowRight,
   BadgeCheck,
@@ -17,8 +18,11 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileTabBar, SiteHeader } from "@/components/SiteHeader";
-import { AnalyticsPreview, HeroPreview } from "@/components/landing/Previews";
+import { EscrowTrustLine } from "@/components/landing/EscrowTrustLine";
+import { Faq } from "@/components/landing/Faq";
 import { LiveStats } from "@/components/landing/LiveStats";
+import { AnalyticsPreview, DappMetricVisual, HeroPreview, UserQuestVisual } from "@/components/landing/Previews";
+import { LiveMetricsStrip, PartnerStrip } from "@/components/landing/RealData";
 import { buttonClass } from "@/components/ui/Button";
 
 const QIE_PARTS = [
@@ -29,6 +33,8 @@ const QIE_PARTS = [
   { icon: Gauge, name: "QIE Oracle", role: "Minimum values priced in USD on-chain." },
   { icon: CircleDollarSign, name: "QUSDC", role: "Budgets, fees and rewards settle in QUSDC." },
 ];
+
+const VERIFY_STEPS = ["Your tx", "Indexed", "Priced & checked", "Signed claim"];
 
 export default function Landing() {
   return (
@@ -41,30 +47,36 @@ export default function Landing() {
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[12px] font-medium text-ink-2">
               <span className="size-1.5 rounded-full bg-brand" aria-hidden /> Growth infrastructure for QIE
             </p>
-            <h1 className="mt-6 font-display text-[52px] leading-[0.98] tracking-[-0.02em] text-ink sm:text-display">
-              Turn on-chain activity into <em className="text-brand">real users.</em>
+            <h1 className="mt-6 font-display text-[52px] leading-[0.98] tracking-[-0.02em] text-balance text-ink sm:text-display">
+              Turn{" "}
+              <span className="whitespace-nowrap">
+                on<span className="tracking-[-0.08em]">-</span>chain
+              </span>{" "}
+              activity into <em className="text-brand">real users.</em>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2">
               Launch verifiable quests, reward meaningful product usage, and measure the users who come back. Built for the QIE ecosystem.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/quests" className={buttonClass("primary", "lg")}>
-                Explore quests <ArrowRight className="size-4" />
+                Explore quests <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link href="/dashboard/new" className={buttonClass("secondary", "lg")}>
                 Launch a campaign
               </Link>
             </div>
+            <EscrowTrustLine />
           </div>
           <LiveStats />
+          <PartnerStrip />
           <div className="mx-auto mt-16 max-w-4xl">
             <HeroPreview />
           </div>
         </section>
 
         {/* QIE integration */}
-        <section className="mx-auto mt-28 max-w-6xl px-4 sm:px-6">
-          <SectionHead eyebrow="Built on QIE" title="Six QIE components, one growth loop." body="Every piece Uplora uses is live on QIE Mainnet and checked on the explorer." />
+        <section className="mx-auto mt-[88px] max-w-6xl px-4 sm:px-6">
+          <SectionHead eyebrow="Built on QIE" title="Six QIE components, one growth loop." body="Built with six QIE components." />
           <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {QIE_PARTS.map((p) => (
               <div key={p.name} className="bg-surface p-6">
@@ -77,7 +89,7 @@ export default function Landing() {
         </section>
 
         {/* how it works */}
-        <section id="how" className="mx-auto mt-28 max-w-6xl scroll-mt-24 px-4 sm:px-6">
+        <section id="how" className="mx-auto mt-[88px] max-w-6xl scroll-mt-24 px-4 sm:px-6">
           <SectionHead eyebrow="How it works" title="Two sides, three steps each." />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <Steps
@@ -100,10 +112,10 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* benefits */}
-        <section id="dapps" className="mx-auto mt-28 max-w-6xl scroll-mt-24 px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2">
-            <div>
+        {/* benefits: side by side on desktop, stacked on mobile, each with a small product visual */}
+        <section id="dapps" className="mx-auto mt-[88px] max-w-6xl scroll-mt-24 px-4 sm:px-6">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-10">
+            <div className="flex flex-col">
               <SectionHead align="left" eyebrow="For users" title="Get paid for using things you'd use anyway." />
               <Benefits
                 items={[
@@ -112,8 +124,11 @@ export default function Landing() {
                   [Lock, "Rewards held in escrow", "Your return reward is reserved the moment you complete. It can't be spent on someone else."],
                 ]}
               />
+              <div className="mt-auto">
+                <UserQuestVisual />
+              </div>
             </div>
-            <div>
+            <div className="flex flex-col">
               <SectionHead align="left" eyebrow="For dApps" title="Pay for users who stay, not clicks." />
               <Benefits
                 items={[
@@ -122,12 +137,15 @@ export default function Landing() {
                   [BarChart3, "One number that matters", "Cost per retained user, from on-chain events, exportable as CSV."],
                 ]}
               />
+              <div className="mt-auto">
+                <DappMetricVisual />
+              </div>
             </div>
           </div>
         </section>
 
         {/* verification + retention */}
-        <section className="mx-auto mt-28 max-w-6xl px-4 sm:px-6">
+        <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
           <div className="grid gap-5 lg:grid-cols-2">
             <div className="card p-7 sm:p-9">
               <ScanSearch className="size-6 text-brand" strokeWidth={1.75} aria-hidden />
@@ -136,11 +154,19 @@ export default function Landing() {
                 The verifier scans QIE Mainnet logs for your wallet, matches them to the campaign&apos;s rules, prices them with QIE Oracle and waits for
                 confirmations. Then it signs an EIP-712 claim bound to the chain, the contract, your wallet and the stage. The escrow pays each stage once.
               </p>
-              <ol className="mt-6 grid gap-2 text-[13px] sm:grid-cols-4">
-                {["Your tx", "Indexed", "Priced & checked", "Signed claim"].map((s, i) => (
-                  <li key={s} className="rounded-lg border border-line bg-sunken/60 px-3 py-2.5">
-                    <span className="font-mono text-[11px] text-faint">0{i + 1}</span>
-                    <span className="block font-medium">{s}</span>
+              <ol className="mt-6 flex flex-col items-stretch gap-1 text-[13px] sm:flex-row sm:items-center">
+                {VERIFY_STEPS.map((s, i) => (
+                  <li key={s} className="contents">
+                    {i > 0 && (
+                      <span className="flex shrink-0 justify-center text-faint" aria-hidden>
+                        <ArrowDown className="size-4 sm:hidden" />
+                        <ArrowRight className="hidden size-4 sm:block" />
+                      </span>
+                    )}
+                    <span className="flex-1 rounded-lg border border-line bg-sunken/60 px-3 py-2.5">
+                      <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
+                      <span className="block font-medium">{s}</span>
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -167,7 +193,7 @@ export default function Landing() {
         </section>
 
         {/* analytics */}
-        <section className="mx-auto mt-28 max-w-6xl px-4 sm:px-6">
+        <section className="mx-auto mt-[88px] max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
             <SectionHead
               align="left"
@@ -175,17 +201,33 @@ export default function Landing() {
               title="Know what each returning user cost you."
               body="Allocated, spent, reserved and refundable funds are always separate. Every metric comes from escrow events on QIE Mainnet."
             />
-            <AnalyticsPreview />
+            <div>
+              <LiveMetricsStrip />
+              <AnalyticsPreview />
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="mx-auto mt-[88px] max-w-3xl px-4 sm:px-6" aria-labelledby="faq-title">
+          <div className="text-center">
+            <p className="text-[13px] font-medium text-brand">FAQ</p>
+            <h2 id="faq-title" className="mt-2 font-display text-[38px] leading-[1.04] tracking-[-0.01em] sm:text-[48px]">
+              Questions, answered.
+            </h2>
+          </div>
+          <div className="mt-10">
+            <Faq />
           </div>
         </section>
 
         {/* CTA */}
-        <section className="mx-auto mt-28 mb-24 max-w-6xl px-4 sm:px-6">
+        <section className="mx-auto mt-20 mb-20 max-w-6xl px-4 sm:px-6">
           <div className="relative overflow-hidden rounded-[24px] bg-ink px-6 py-14 text-center sm:px-12">
-            <h2 className="font-display text-[40px] leading-[1.02] text-white sm:text-[56px]">
+            <h2 className="font-display text-[40px] leading-[1.02] text-balance text-white sm:text-[56px]">
               Grow on QIE with users <em className="text-lavender-2">who stay.</em>
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-[15px] text-white/70">Set up a campaign in minutes, or start earning with a quest today.</p>
+            <p className="mx-auto mt-4 max-w-lg text-[15px] text-white/75">Set up a campaign in minutes, or start earning with a quest today.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/dashboard/new" className={buttonClass("secondary", "lg", "border-transparent hover:border-transparent hover:bg-lavender")}>
                 Launch a campaign
@@ -207,7 +249,7 @@ function SectionHead({ eyebrow, title, body, align = "center" }: { eyebrow: stri
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : ""}>
       <p className="text-[13px] font-medium text-brand">{eyebrow}</p>
-      <h2 className="mt-2 font-display text-[38px] leading-[1.04] tracking-[-0.01em] sm:text-[48px]">{title}</h2>
+      <h2 className="mt-2 font-display text-[38px] leading-[1.04] tracking-[-0.01em] text-balance sm:text-[48px]">{title}</h2>
       {body && <p className="mt-4 text-[15px] leading-relaxed text-muted">{body}</p>}
     </div>
   );
