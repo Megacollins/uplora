@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { explorerTx } from "@/lib/format";
 
 type Tone = "success" | "error" | "pending" | "info";
-type Toast = { id: number; tone: Tone; title: string; body?: string; tx?: string };
+type Toast = { id: number; tone: Tone; title: string; body?: string; tx?: string; link?: { href: string; label: string } };
 type Api = {
   push: (t: Omit<Toast, "id">) => number;
   update: (id: number, t: Partial<Omit<Toast, "id">>) => void;
@@ -79,6 +79,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-medium text-brand hover:underline"
                   >
                     View on QIE explorer <ExternalLink className="size-3" />
+                  </a>
+                )}
+                {t.link && (
+                  <a
+                    href={t.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-medium text-brand hover:underline"
+                  >
+                    {t.link.label} <ExternalLink className="size-3" />
                   </a>
                 )}
               </div>

@@ -5,7 +5,8 @@ import { BadgeCheck, ChevronDown, Copy, ExternalLink, LogOut, Wallet } from "luc
 import { useEffect, useRef, useState } from "react";
 import { explorerAddress, shortAddr } from "@/lib/format";
 import { useUser } from "@/lib/queries";
-import { useWallet } from "@/lib/wallet";
+import { LINKS } from "@uplora/shared";
+import { NO_WALLET_ERROR, useWallet } from "@/lib/wallet";
 import { useToast } from "./Toaster";
 import { Button } from "./ui/Button";
 
@@ -19,7 +20,11 @@ export function WalletButton() {
 
   useEffect(() => {
     if (error) {
-      toast.push({ tone: "error", title: error });
+      toast.push(
+        error === NO_WALLET_ERROR
+          ? { tone: "error", title: error, link: { href: LINKS.qieWallet, label: "Get QIE Wallet" } }
+          : { tone: "error", title: error },
+      );
       clearError();
     }
   }, [error, clearError, toast]);
@@ -43,7 +48,7 @@ export function WalletButton() {
     if (!w.installed)
       return (
         <a
-          href="https://www.qiewallet.me/"
+          href={LINKS.qieWallet}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium hover:bg-sunken/50"

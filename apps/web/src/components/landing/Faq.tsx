@@ -2,8 +2,9 @@
 
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
+import { LINKS } from "@uplora/shared";
 
-const QA: { q: string; a: string }[] = [
+const QA: { q: string; a: string; link?: { lead: string; label: string; href: string } }[] = [
   {
     q: "Who pays gas?",
     a: "Everyone pays QIE gas for their own transactions. Users pay for the dApp action itself and for each reward claim. dApps pay for creating, funding and managing a campaign. On QIE that's a fraction of a cent per transaction. Uplora doesn't sponsor or add to gas.",
@@ -15,6 +16,7 @@ const QA: { q: string; a: string }[] = [
   {
     q: "Is my wallet safe?",
     a: "Uplora never holds your keys and never asks for your recovery phrase. Rewards come from an on-chain escrow contract and always go to the wallet the claim was approved for. You don't grant Uplora any token approvals. You just sign the claim transaction in your own wallet.",
+    link: { lead: "Don't have QIE Wallet yet?", label: "Get QIE Wallet", href: LINKS.qieWallet },
   },
   {
     q: "Why is the reward split 30/70?",
@@ -57,7 +59,17 @@ export function Faq() {
               hidden={!isOpen}
               className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-200 ease-[var(--ease-out)]"
             >
-              <p className="overflow-hidden px-5 pb-5 text-[15px] leading-relaxed text-ink-2 sm:px-6">{item.a}</p>
+              <div className="overflow-hidden px-5 pb-5 text-[15px] leading-relaxed text-ink-2 sm:px-6">
+                <p>{item.a}</p>
+                {item.link && (
+                  <p className="mt-2">
+                    {item.link.lead}{" "}
+                    <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline-offset-2 hover:underline">
+                      {item.link.label}
+                    </a>
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         );

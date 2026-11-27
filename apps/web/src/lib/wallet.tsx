@@ -50,6 +50,9 @@ function humanError(e: unknown): string {
 
 const DISCONNECTED_KEY = "uplora:disconnected";
 
+/** Error set when no injected wallet is found; the UI pairs it with a "Get QIE Wallet" link. */
+export const NO_WALLET_ERROR = "No wallet found. Install QIE Wallet to continue.";
+
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [provider, setProvider] = useState<EIP1193Provider | null>(null);
   const [walletName, setWalletName] = useState<string | null>(null);
@@ -137,7 +140,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const connect = useCallback(async () => {
     setError(null);
     if (!provider) {
-      setError("No wallet found. Install QIE Wallet to continue.");
+      setError(NO_WALLET_ERROR);
       return;
     }
     setConnecting(true);

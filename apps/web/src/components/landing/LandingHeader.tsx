@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LINKS } from "@uplora/shared";
 import { Logo } from "../brand/Logo";
 import { buttonClass } from "../ui/Button";
 
@@ -48,10 +47,7 @@ export function LandingHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <a href={LINKS.qieWallet} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "md", "px-3 sm:px-4")}>
-            Get QIE Wallet
-          </a>
+        <div className="ml-auto flex items-center">
           <Link prefetch={false} href="/quests" className={buttonClass("primary", "md", "px-3 sm:px-4")}>
             Open app
           </Link>
