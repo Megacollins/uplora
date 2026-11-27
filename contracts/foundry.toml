@@ -9,3 +9,6 @@ remappings = ["@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"]
 
 [rpc_endpoints]
 qie = "https://rpc1mainnet.qie.digital"
+
+[lint]
+exclude_lints = ["block-timestamp"]
