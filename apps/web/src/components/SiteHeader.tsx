@@ -7,6 +7,7 @@ import { Compass, LayoutDashboard, Trophy, UserRound } from "lucide-react";
 import { Logo } from "./brand/Logo";
 import { NetworkBanner, WalletButton } from "./WalletButton";
 import { buttonClass } from "./ui/Button";
+import { LINKS } from "@uplora/shared";
 
 const APP_NAV = [
   { href: "/quests", label: "Quests", icon: Compass },
@@ -64,15 +65,22 @@ export function SiteHeader({ variant = "app" }: { variant?: "app" | "marketing" 
           })}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          {variant === "marketing" && (
-            <Link href="/dashboard/new" className={buttonClass("secondary", "sm", "hidden sm:inline-flex")}>
-              Launch a campaign
-            </Link>
+          {variant === "marketing" ? (
+            <>
+              {/* landing page: no wallet connection here, that lives inside the app */}
+              <a href={LINKS.qieWallet} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "md", "px-3 sm:px-4")}>
+                Get QIE Wallet
+              </a>
+              <Link href="/quests" className={buttonClass("primary", "md", "px-3 sm:px-4")}>
+                Open app
+              </Link>
+            </>
+          ) : (
+            <WalletButton />
           )}
-          <WalletButton />
         </div>
       </div>
-      <NetworkBanner />
+      {variant === "app" && <NetworkBanner />}
     </header>
   );
 }
