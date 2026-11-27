@@ -1,0 +1,18 @@
+{
+  "name": "@uplora/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "check": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@uplora/shared": "*",
+    "viem": "^2"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
