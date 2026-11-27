@@ -22,7 +22,7 @@ export function LiveStats() {
           <p className="mt-0.5 text-[12px] text-muted">{k}</p>
         </div>
       ))}
-      <p className="col-span-full bg-surface px-5 pb-3 text-[11px] text-faint">Live from QIE Mainnet</p>
+      <p className="col-span-full bg-surface px-5 pb-3 text-[11px] text-muted">Live from QIE Mainnet</p>
     </div>
   );
 }
