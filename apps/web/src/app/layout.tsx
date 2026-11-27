@@ -21,7 +21,11 @@ export const metadata: Metadata = {
     siteName: "Uplora",
     type: "website",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Uplora · Turn on-chain activity into real users",
+    description: "Verifiable, retention-based quests for the QIE ecosystem.",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#faf9f7", width: "device-width", initialScale: 1 };
