@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 
@@ -27,6 +26,7 @@ const QA: { q: string; a: string }[] = [
   },
 ];
 
+/** Accessible accordion: buttons with aria-expanded/aria-controls, CSS-only height transition (respects reduced motion). */
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
@@ -50,22 +50,15 @@ export function Faq() {
                 <Plus className={`size-4 shrink-0 text-muted transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} aria-hidden />
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={btnId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-5 pb-5 text-[15px] leading-relaxed text-ink-2 sm:px-6">{item.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              hidden={!isOpen}
+              className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-200 ease-[var(--ease-out)]"
+            >
+              <p className="overflow-hidden px-5 pb-5 text-[15px] leading-relaxed text-ink-2 sm:px-6">{item.a}</p>
+            </div>
           </div>
         );
       })}

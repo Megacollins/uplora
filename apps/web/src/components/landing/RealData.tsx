@@ -3,11 +3,11 @@
 import { BadgeCheck } from "lucide-react";
 import { partnerVerification } from "@uplora/shared";
 import { fmtToken } from "@/lib/format";
-import { useStats } from "@/lib/queries";
+import { useStatsLite } from "./useStatsLite";
 
 /** Real metrics from escrow events. Renders only once at least one completion exists on mainnet. */
 export function LiveMetricsStrip() {
-  const { data: d } = useStats();
+  const d = useStatsLite();
   if (!d?.deployed || !d.completions) return null;
   const items: [string, string][] = [
     ["Completions", String(d.completions)],
@@ -34,7 +34,7 @@ export function LiveMetricsStrip() {
 
 /** "Campaigns from" strip. Renders only when at least one real campaign exists. */
 export function PartnerStrip() {
-  const { data: d } = useStats();
+  const d = useStatsLite();
   const partners = d?.deployed ? (d.partners ?? []) : [];
   if (partners.length === 0) return null;
   return (

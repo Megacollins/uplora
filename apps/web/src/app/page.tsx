@@ -17,7 +17,8 @@ import {
   Wallet,
 } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { MobileTabBar, SiteHeader } from "@/components/SiteHeader";
+import { MobileTabBar } from "@/components/MobileTabBar";
+import { LandingHeader } from "@/components/landing/LandingHeader";
 import { EscrowTrustLine } from "@/components/landing/EscrowTrustLine";
 import { Faq } from "@/components/landing/Faq";
 import { LiveStats } from "@/components/landing/LiveStats";
@@ -39,7 +40,7 @@ const VERIFY_STEPS = ["Your tx", "Indexed", "Priced & checked", "Signed claim"];
 export default function Landing() {
   return (
     <>
-      <SiteHeader variant="marketing" />
+      <LandingHeader />
       <main id="main" className="overflow-x-clip pb-20 md:pb-0">
         {/* hero */}
         <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 md:pt-24">

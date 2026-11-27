@@ -1,12 +1,11 @@
 "use client";
 
-import { useStats } from "@/lib/queries";
+import { useStatsLite } from "./useStatsLite";
 import { fmtToken } from "@/lib/format";
 
 /** Real platform numbers from escrow events. Renders nothing until there is something real to show. */
 export function LiveStats() {
-  const q = useStats();
-  const d = q.data;
+  const d = useStatsLite();
   if (!d?.deployed || !d.completions) return null;
   const items = [
     ["Campaigns funded", String(d.campaigns)],
