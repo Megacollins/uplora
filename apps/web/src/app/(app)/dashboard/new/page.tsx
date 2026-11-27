@@ -425,6 +425,7 @@ export default function NewCampaignPage() {
                     <Input id="dd" inputMode="decimal" value={f.durationDays} onChange={(e) => set("durationDays", e.target.value)} suffix="days" />
                   </Field>
                 </div>
+                <RetentionTimingNote durationSec={Math.round((Number(f.durationDays) || 0) * 86400)} retentionSec={retentionSec} />
               </div>
             )}
 
@@ -479,6 +480,7 @@ export default function NewCampaignPage() {
                     </div>
                   ))}
                 </dl>
+                <RetentionTimingNote durationSec={Math.round((Number(f.durationDays) || 0) * 86400)} retentionSec={retentionSec} />
                 <p className="text-[13px] text-muted">
                   {f.template === "generic_event" ? "Your wallet will ask you to sign two transactions: approve QUSDC, then create the campaign." : "You'll sign up to two transactions: a QUSDC approval (if needed) and the campaign creation."} Reward terms can&apos;t change after launch; you can pause, extend, top up or end it.
                 </p>
@@ -511,5 +513,26 @@ export default function NewCampaignPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * The contract keeps retention claims open until end + retention window + 24h, so a user who completes
+ * on the last day can still return. This note makes that timing explicit, and warns when the campaign
+ * is shorter than the window (every return then happens after the campaign has ended).
+ */
+function RetentionTimingNote({ durationSec, retentionSec }: { durationSec: number; retentionSec: number }) {
+  if (!(durationSec > 0 && retentionSec > 0)) return null;
+  const lastReturn = durationSec + retentionSec + 86_400;
+  const short = durationSec < retentionSec;
+  return (
+    <p
+      role={short ? "alert" : undefined}
+      className={`rounded-lg px-3 py-2.5 text-[13px] ${short ? "bg-pending-tint text-pending" : "bg-sunken text-muted"}`}
+    >
+      {short
+        ? `This campaign ends before its ${fmtDuration(retentionSec)} retention window, so every return will happen after it ends. That still works: users who complete can return and claim until ${fmtDuration(lastReturn)} after launch. Consider a longer campaign or a shorter window.`
+        : `Users who complete on the last day can still return and claim the retention reward: claims stay open for ${fmtDuration(retentionSec)} + 24h after the campaign ends.`}
+    </p>
   );
 }

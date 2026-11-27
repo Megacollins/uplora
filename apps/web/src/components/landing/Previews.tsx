@@ -26,8 +26,8 @@ export function HeroPreview() {
             <div className="w-[70%] bg-lavender-2" />
           </div>
           <div className="mt-4 flex gap-4 text-[12px] text-muted">
-            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />5d 4h left</span>
-            <span className="inline-flex items-center gap-1"><Repeat2 className="size-3.5" />Return after 7d</span>
+            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />4d left</span>
+            <span className="inline-flex items-center gap-1"><Repeat2 className="size-3.5" />Return after 24h</span>
           </div>
         </div>
         {/* progress */}
@@ -38,7 +38,7 @@ export function HeroPreview() {
               { t: "Action detected", d: "Swap of $12.40 found", s: "done" },
               { t: "Verified on-chain", d: "Priced with QIE Oracle", s: "done" },
               { t: "Claim 0.60 QUSDC", d: "Paid from escrow", s: "done" },
-              { t: "Retention window", d: "Opens in 6d 23h", s: "active" },
+              { t: "Retention window", d: "Opens in 23h", s: "active" },
               { t: "Claim 1.40 QUSDC", d: "", s: "up" },
             ].map((x) => (
               <li key={x.t} className="flex gap-3">
