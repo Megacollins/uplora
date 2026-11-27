@@ -14,7 +14,9 @@ let _client: PublicClient | null = null;
 /** Public client that rotates across all five QIE mainnet RPCs. */
 export function getClient(): PublicClient {
   if (_client) return _client;
-  const urls = process.env.QIE_RPC_URL ? [process.env.QIE_RPC_URL, ...QIE_MAINNET.rpcUrls] : [...QIE_MAINNET.rpcUrls];
+  const env = process.env.QIE_RPC_URL;
+  // QIE_RPC_ONLY=1 pins the client to QIE_RPC_URL (used by the local fork test so it never falls back to mainnet)
+  const urls = env ? (process.env.QIE_RPC_ONLY === "1" ? [env] : [env, ...QIE_MAINNET.rpcUrls]) : [...QIE_MAINNET.rpcUrls];
   _client = createPublicClient({
     chain: qie,
     transport: fallback(urls.map((u) => http(u, { timeout: 15_000, retryCount: 1 })), { rank: false }),

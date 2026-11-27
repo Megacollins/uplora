@@ -1,0 +1,123 @@
+import { BadgeCheck, Check, Clock, Repeat2 } from "lucide-react";
+
+/** Product preview for the hero. Static illustration of the real UI, labelled as a preview. */
+export function HeroPreview() {
+  return (
+    <div className="relative">
+      <PreviewLabel />
+      <div className="grid gap-3 rounded-[20px] border border-line bg-sunken/70 p-3 shadow-[var(--shadow-pop)] sm:grid-cols-[1.05fr_1fr] sm:p-4">
+        {/* quest card */}
+        <div className="card p-5">
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink-2">
+              <span className="grid size-6 place-items-center rounded-md bg-lavender text-[11px] font-semibold text-lavender-ink">Q</span>
+              QIEDex <BadgeCheck className="size-4 text-brand" />
+            </span>
+            <span className="rounded-md bg-success-tint px-2 py-1 text-[12px] font-medium text-success">Live</span>
+          </div>
+          <p className="mt-4 text-[16px] font-semibold tracking-[-0.01em]">Make your first swap on QIEDex</p>
+          <p className="mt-1 text-sm text-muted">Swap at least $5 on QIEDex</p>
+          <p className="mt-5 text-[12px] text-muted">Total reward</p>
+          <p className="font-mono text-[22px] leading-none font-medium tnum">
+            2 <span className="text-[13px] text-muted">QUSDC</span>
+          </p>
+          <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-sunken">
+            <div className="w-[30%] bg-brand" />
+            <div className="w-[70%] bg-lavender-2" />
+          </div>
+          <div className="mt-4 flex gap-4 text-[12px] text-muted">
+            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />5d 4h left</span>
+            <span className="inline-flex items-center gap-1"><Repeat2 className="size-3.5" />Return after 7d</span>
+          </div>
+        </div>
+        {/* progress */}
+        <div className="card p-5">
+          <p className="text-sm font-semibold">Your progress</p>
+          <ol className="mt-4 space-y-3.5">
+            {[
+              { t: "Action detected", d: "Swap of $12.40 found", s: "done" },
+              { t: "Verified on-chain", d: "Priced with QIE Oracle", s: "done" },
+              { t: "Claim 0.60 QUSDC", d: "Paid from escrow", s: "done" },
+              { t: "Retention window", d: "Opens in 6d 23h", s: "active" },
+              { t: "Claim 1.40 QUSDC", d: "", s: "up" },
+            ].map((x) => (
+              <li key={x.t} className="flex gap-3">
+                {x.s === "done" ? (
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-white"><Check className="size-3.5" strokeWidth={2.5} /></span>
+                ) : x.s === "active" ? (
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-brand"><span className="size-2 rounded-full bg-brand" /></span>
+                ) : (
+                  <span className="size-6 shrink-0 rounded-full border border-line-strong" />
+                )}
+                <span>
+                  <span className={`block text-[13px] font-medium ${x.s === "up" ? "text-faint" : ""}`}>{x.t}</span>
+                  {x.d && <span className="block text-[12px] text-muted">{x.d}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PreviewLabel({ text = "Preview" }: { text?: string }) {
+  return (
+    <span className="absolute -top-3 left-4 z-10 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase shadow-[var(--shadow-card)]">
+      {text}
+    </span>
+  );
+}
+
+/** Sample dashboard for the analytics section. Clearly labelled; numbers are illustrative. */
+export function AnalyticsPreview() {
+  const bars = [
+    [4, 0], [7, 0], [9, 0], [6, 0], [8, 0], [5, 0], [7, 0], [3, 4], [4, 6], [2, 5], [3, 7], [2, 4],
+  ];
+  return (
+    <div className="relative">
+      <PreviewLabel text="Sample data" />
+      <div className="card p-5 shadow-[var(--shadow-pop)] sm:p-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ["Cost per retained user", "$3.42", true],
+            ["Completions", "68", false],
+            ["Retained", "26", false],
+            ["Retention rate", "38%", false],
+          ].map(([k, v, e]) => (
+            <div key={k as string} className={`rounded-xl border p-3.5 ${e ? "border-brand/30 bg-lavender/50" : "border-line"}`}>
+              <p className={`text-[11px] font-medium ${e ? "text-lavender-ink" : "text-muted"}`}>{k}</p>
+              <p className="mt-1.5 font-mono text-xl font-medium tnum">{v}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between text-[12px]">
+          <span className="font-medium">Verified claims per day</span>
+          <span className="flex gap-3 text-ink-2">
+            <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[#4a2fbf]" />Completion</span>
+            <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[#9b87e8]" />Retention</span>
+          </span>
+        </div>
+        <div className="mt-3 flex h-32 items-end gap-[3px] border-b border-line" aria-hidden>
+          {bars.map(([c, r], i) => (
+            <div key={i} className="flex flex-1 flex-col justify-end gap-[2px]">
+              {r > 0 && <div className="rounded-t-[4px] bg-[#9b87e8]" style={{ height: `${r * 11}px` }} />}
+              <div className={`bg-[#4a2fbf] ${r ? "" : "rounded-t-[4px]"}`} style={{ height: `${c * 11}px` }} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex h-2 gap-[2px] overflow-hidden rounded-full">
+          <div className="w-[46%] bg-[#4a2fbf]" />
+          <div className="w-[22%] bg-[#9b87e8]" />
+          <div className="flex-1 bg-line" />
+        </div>
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+          <span>Claimed 46%</span>
+          <span>Reserved for returns 22%</span>
+          <span>Unallocated 32%</span>
+        </div>
+      </div>
+    </div>
+  );
+}

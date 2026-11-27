@@ -14,7 +14,7 @@ import {
 import { CONFIRMATIONS } from "./client";
 import { findQualifyingActions, type MatchedAction } from "./actions";
 import { escrowAddress, getIndex, type IndexedCampaign } from "./escrowIndex";
-import { blockAtOrAfter } from "./logs";
+import { blockAtOrAfter, blockTimestamp } from "./logs";
 
 export type QuestState =
   | "not_eligible"
@@ -66,7 +66,6 @@ export async function getQuestStatus(client: PublicClient, campaignId: bigint, u
   if (!c || !c.metadata) throw new VerifyError("UNKNOWN_CAMPAIGN", "This campaign does not exist.");
 
   const { completion, retention } = amounts(c);
-  const now = Math.floor(Date.now() / 1000);
   const retentionClosesAt = c.endTime + c.retentionWindow + CLAIM_GRACE_SECONDS;
 
   const [qieIdBal, txCount, completionClaimed, retentionClaimed, latest] = await Promise.all([
@@ -76,8 +75,10 @@ export async function getQuestStatus(client: PublicClient, campaignId: bigint, u
     client.getTransactionCount({ address: user }),
     client.readContract({ address: escrow, abi: uploraEscrowAbi, functionName: "claimed", args: [campaignId, user, Stage.COMPLETION] }),
     client.readContract({ address: escrow, abi: uploraEscrowAbi, functionName: "claimed", args: [campaignId, user, Stage.RETENTION] }),
-    client.getBlockNumber(),
+    client.getBlockNumber({ cacheTime: 0 }),
   ]);
+  // chain time, not server time: the contract and the actions are judged by block timestamps
+  const now = await blockTimestamp(client, latest);
 
   const reasons: string[] = [];
   const qieId = qieIdBal === null ? null : qieIdBal > 0n;
@@ -193,7 +194,7 @@ export async function signClaim(client: PublicClient, campaignId: bigint, user: 
 
   const escrow = escrowAddress()!;
   const amount = BigInt(stage === Stage.COMPLETION ? status.amounts.completion : status.amounts.retention);
-  const deadline = BigInt(Math.floor(Date.now() / 1000) + SIGNATURE_TTL);
+  const deadline = BigInt(status.checkedAt + SIGNATURE_TTL);
   const account = privateKeyToAccount(key);
   const signature = await account.signTypedData({
     domain: claimDomain(QIE_MAINNET.id, escrow),

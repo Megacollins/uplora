@@ -78,7 +78,7 @@ async function sync(client: PublicClient, escrow: Address): Promise<State> {
   if (!state || state.escrow !== escrow) {
     state = { escrow, syncedTo: deployBlock() - 1n, campaigns: new Map(), claims: [], funds: [], refunds: [] };
   }
-  const head = (await client.getBlockNumber()) - CONFIRMATIONS;
+  const head = (await client.getBlockNumber({ cacheTime: 0 })) - CONFIRMATIONS;
   if (head <= state.syncedTo) {
     lastSync = Date.now();
     return state;
