@@ -59,6 +59,16 @@ Quest platforms usually pay for clicks and social tasks, which attracts farmers 
 
 How each address was verified is in [FEASIBILITY.md](FEASIBILITY.md).
 
+## Sybil resistance
+
+QIE Pass isn't available programmatically. `qiepass.qie.digital` now redirects to QIE ID (`id.qie.digital/verify`), and we found no contract or public API that answers "is this wallet a verified human". So Uplora doesn't claim proof of personhood. It uses what QIE exposes on-chain:
+
+- **QIE ID:** campaigns can require a `.qie` name, checked with `balanceOf(wallet) > 0` on the QIE ID registry (`0x9aab56e7727af53A3131985BFB16d845319b7bdc`).
+- **Wallet history:** a minimum number of past transactions (the wallet's nonce) filters out fresh wallets.
+- **Retention-weighted payouts:** most of each reward needs a second real action after the retention window, so farming costs real activity twice.
+
+If QIE publishes a QIE Pass check, it can be added as another eligibility rule.
+
 ## Live vs planned
 
 | Live | Planned |
