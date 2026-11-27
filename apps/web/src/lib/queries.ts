@@ -145,6 +145,9 @@ export type StatsJson = {
   retained?: number;
   users?: number;
   rewardsPaid?: string;
+  fees?: string;
+  costPerRetainedUser?: string | null;
+  partners?: { name: string; url: string }[];
 };
 
 export function useStats() {
