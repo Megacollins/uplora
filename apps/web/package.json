@@ -1,5 +1,5 @@
 {
-  "name": "web",
+  "name": "@uplora/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,11 +10,14 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
+    "@uplora/shared": "*",
+    "@uplora/worker": "*",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.82.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
     "viem": "^2.58.8"
   },
   "devDependencies": {
