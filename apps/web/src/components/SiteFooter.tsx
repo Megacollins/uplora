@@ -41,7 +41,7 @@ export function SiteFooter() {
       ],
     },
   ];
-  const linkCls = "inline-flex min-h-11 items-center text-sm text-ink-2 hover:text-ink md:min-h-0";
+  const linkCls = "inline-flex min-h-11 items-center text-sm text-ink-2 hover:text-ink lg:min-h-0";
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(4,1fr)]">
@@ -55,7 +55,7 @@ export function SiteFooter() {
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
             <h2 className="text-[12px] font-semibold tracking-wide text-muted uppercase">{c.title}</h2>
-            <ul className="mt-2 md:mt-3 md:space-y-2">
+            <ul className="mt-2 lg:mt-3 lg:space-y-2">
               {c.links.map((l) => (
                 <li key={l.label}>
                   {l.ext ? (

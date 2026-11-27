@@ -50,7 +50,7 @@ export default function Landing() {
             <h1 className="mt-6 font-display text-[52px] leading-[0.98] tracking-[-0.02em] text-balance text-ink sm:text-display">
               Turn{" "}
               <span className="whitespace-nowrap">
-                on<span className="tracking-[-0.08em]">-</span>chain
+                on<span className="-mr-[0.03em] -ml-[0.05em]">-</span>chain
               </span>{" "}
               activity into <em className="text-brand">real users.</em>
             </h1>

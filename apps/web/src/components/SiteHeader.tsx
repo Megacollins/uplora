@@ -44,7 +44,7 @@ export function SiteHeader({ variant = "app" }: { variant?: "app" | "marketing" 
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" aria-label="Uplora home" className="shrink-0">
+        <Link href="/" aria-label="Uplora home" className="inline-flex min-h-11 shrink-0 items-center">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -55,7 +55,7 @@ export function SiteHeader({ variant = "app" }: { variant?: "app" | "marketing" 
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[13.5px] font-medium transition-colors ${
                   active ? "bg-lavender text-lavender-ink" : "text-ink-2 hover:bg-sunken hover:text-ink"
                 }`}
               >

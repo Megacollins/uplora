@@ -54,7 +54,7 @@ export function HeroPreview() {
                   <span className="size-6 shrink-0 rounded-full border border-line-strong" />
                 )}
                 <span>
-                  <span className={`block text-[13px] font-medium ${x.s === "up" ? "text-faint" : ""}`}>{x.t}</span>
+                  <span className={`block text-[13px] font-medium ${x.s === "up" ? "text-muted" : ""}`}>{x.t}</span>
                   {x.d && <span className="block text-[12px] text-muted">{x.d}</span>}
                 </span>
               </li>
