@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { explorerAddress } from "@uplora/shared";
+import { LINKS, escrowAddressConfig, explorerAddress } from "@uplora/shared";
 import { Logo } from "./brand/Logo";
 
-const GITHUB = process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/";
-const ESCROW = process.env.NEXT_PUBLIC_ESCROW_ADDRESS;
+type FooterLink = { label: string; href: string; ext?: boolean };
 
+/** Footer. Every link points to a real destination; the explorer link only appears once the escrow is deployed. */
 export function SiteFooter() {
-  const cols: { title: string; links: { label: string; href: string; ext?: boolean }[] }[] = [
+  const escrow = escrowAddressConfig();
+  const cols: { title: string; links: FooterLink[] }[] = [
     {
       title: "Product",
       links: [
@@ -20,27 +21,27 @@ export function SiteFooter() {
       title: "Developers",
       links: [
         { label: "Docs", href: "/docs" },
-        { label: "GitHub", href: GITHUB, ext: true },
-        ...(ESCROW ? [{ label: "Escrow contract", href: explorerAddress(ESCROW), ext: true }] : []),
+        { label: "GitHub", href: LINKS.github, ext: true },
+        ...(escrow ? [{ label: "QIE Explorer: escrow", href: explorerAddress(escrow), ext: true }] : []),
       ],
     },
     {
       title: "QIE",
       links: [
-        { label: "QIE Wallet", href: "https://www.qiewallet.me/", ext: true },
-        { label: "QIE ID", href: "https://id.qie.digital/", ext: true },
-        { label: "QIEDex", href: "https://www.dex.qie.digital/", ext: true },
-        { label: "QIE Explorer", href: "https://mainnet.qie.digital/", ext: true },
+        { label: "QIE Wallet", href: LINKS.qieWallet, ext: true },
+        { label: "QIE ID", href: LINKS.qieId, ext: true },
+        { label: "QIEDex", href: LINKS.qieDex, ext: true },
       ],
     },
     {
-      title: "Community",
+      title: "QIE community",
       links: [
-        { label: "X", href: "https://x.com/qieblockchain", ext: true },
-        { label: "Telegram", href: "https://t.me/HovRonQiblockchain", ext: true },
+        { label: "QIE on X", href: LINKS.qieX, ext: true },
+        { label: "QIE on Telegram", href: LINKS.qieTelegram, ext: true },
       ],
     },
   ];
+  const linkCls = "inline-flex min-h-11 items-center text-sm text-ink-2 hover:text-ink md:min-h-0";
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(4,1fr)]">
@@ -52,28 +53,28 @@ export function SiteFooter() {
           </p>
         </div>
         {cols.map((c) => (
-          <div key={c.title}>
-            <h3 className="text-[12px] font-semibold tracking-wide text-faint uppercase">{c.title}</h3>
-            <ul className="mt-3 space-y-2">
+          <nav key={c.title} aria-label={c.title}>
+            <h2 className="text-[12px] font-semibold tracking-wide text-muted uppercase">{c.title}</h2>
+            <ul className="mt-2 md:mt-3 md:space-y-2">
               {c.links.map((l) => (
                 <li key={l.label}>
                   {l.ext ? (
-                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm text-ink-2 hover:text-ink">
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
                       {l.label}
                     </a>
                   ) : (
-                    <Link href={l.href} className="text-sm text-ink-2 hover:text-ink">
+                    <Link href={l.href} className={linkCls}>
                       {l.label}
                     </Link>
                   )}
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         ))}
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-[12px] text-faint sm:px-6">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-[12px] text-muted sm:px-6">
           © 2026 Uplora. Rewards are paid by campaign escrow on QIE Mainnet. Uplora never holds your keys.
         </p>
       </div>
