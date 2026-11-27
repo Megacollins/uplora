@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Uplora design tokens.
+ * Warm white canvas, deep charcoal type, one deep violet accent, lavender for tints.
+ * Green / amber / red are reserved for state: rewards, pending, errors.
+ */
+@theme {
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-sunken: #f4f2ef;
+  --color-line: #e8e5ee;
+  --color-line-strong: #d6d1e0;
+
+  --color-ink: #17151f;
+  --color-ink-2: #3b3848;
+  --color-muted: #6b6779;
+  --color-faint: #9a96a8;
+
+  --color-brand: #4a2fbf;
+  --color-brand-hover: #3c249f;
+  --color-brand-press: #321e86;
+  --color-lavender: #efebfd;
+  --color-lavender-2: #ddd5fa;
+  --color-lavender-ink: #3a2596;
+
+  --color-success: #13774a;
+  --color-success-tint: #e8f5ee;
+  --color-pending: #a86400;
+  --color-pending-tint: #fdf3e2;
+  --color-danger: #b8322b;
+  --color-danger-tint: #fbebea;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --shadow-card: 0 1px 2px rgb(23 21 31 / 0.04), 0 1px 1px rgb(23 21 31 / 0.02);
+  --shadow-raised: 0 8px 24px -12px rgb(23 21 31 / 0.18), 0 2px 6px rgb(23 21 31 / 0.05);
+  --shadow-pop: 0 24px 48px -20px rgb(40 24 110 / 0.28), 0 4px 12px rgb(23 21 31 / 0.06);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* type scale */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-metric: 1.75rem;
+  --text-metric--line-height: 1.1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-lavender-2);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-sunken) 0%, #ecebe8 50%, var(--color-sunken) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
