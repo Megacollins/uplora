@@ -7,13 +7,13 @@ export function HeroPreview() {
       <PreviewLabel />
       <div className="grid gap-3 rounded-[20px] border border-line bg-sunken/70 p-3 shadow-[var(--shadow-pop)] sm:grid-cols-[1.05fr_1fr] sm:p-4">
         {/* quest card */}
-        <div className="card p-5">
+        <div className="card flex flex-col p-5">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink-2">
               <span className="grid size-6 place-items-center rounded-md bg-lavender text-[11px] font-semibold text-lavender-ink">Q</span>
               QIEDex <BadgeCheck className="size-4 text-brand" />
             </span>
-            <span className="rounded-md bg-success-tint px-2 py-1 text-[12px] font-medium text-success">Live</span>
+            <span className="rounded-md bg-sunken px-2 py-1 text-[12px] font-medium text-ink-2">Example</span>
           </div>
           <p className="mt-4 text-[16px] font-semibold tracking-[-0.01em]">Make your first swap on QIEDex</p>
           <p className="mt-1 text-sm text-muted">Swap at least $5 on QIEDex</p>
@@ -21,11 +21,15 @@ export function HeroPreview() {
           <p className="font-mono text-[22px] leading-none font-medium tnum">
             2 <span className="text-[13px] text-muted">QUSDC</span>
           </p>
-          <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-sunken">
+          <div className="mt-3 flex h-1.5 gap-[2px] overflow-hidden rounded-full bg-sunken">
             <div className="w-[30%] bg-brand" />
             <div className="w-[70%] bg-lavender-2" />
           </div>
-          <div className="mt-4 flex gap-4 text-[12px] text-muted">
+          <div className="mt-2 flex items-center justify-between text-[12px] tnum">
+            <span className="font-medium text-ink-2">0.60 of 2 QUSDC claimed</span>
+            <span className="text-muted">1.40 on return</span>
+          </div>
+          <div className="mt-auto flex gap-4 border-t border-line pt-4 text-[12px] text-muted max-sm:mt-5">
             <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />4d left</span>
             <span className="inline-flex items-center gap-1"><Repeat2 className="size-3.5" />Return after 24h</span>
           </div>
@@ -99,12 +103,19 @@ export function AnalyticsPreview() {
             <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[#9b87e8]" />Retention</span>
           </span>
         </div>
-        <div className="mt-3 flex h-32 items-end gap-[3px] border-b border-line" aria-hidden>
+        <div className="mt-3 flex h-32 items-end gap-[3px] border-b border-ink/20" aria-hidden>
           {bars.map(([c, r], i) => (
             <div key={i} className="flex flex-1 flex-col justify-end gap-[2px]">
               {r > 0 && <div className="rounded-t-[4px] bg-[#9b87e8]" style={{ height: `${r * 11}px` }} />}
               <div className={`bg-[#4a2fbf] ${r ? "" : "rounded-t-[4px]"}`} style={{ height: `${c * 11}px` }} />
             </div>
+          ))}
+        </div>
+        <div className="mt-1.5 flex gap-[3px] font-mono text-[10px] text-muted tnum" aria-hidden>
+          {bars.map((_, i) => (
+            <span key={i} className="flex-1 text-center">
+              D{i + 1}
+            </span>
           ))}
         </div>
         <div className="mt-4 flex h-2 gap-[2px] overflow-hidden rounded-full">
@@ -117,6 +128,51 @@ export function AnalyticsPreview() {
           <span>Reserved for returns 22%</span>
           <span>Unallocated 32%</span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Small example visual for the "For users" column. */
+export function UserQuestVisual() {
+  return (
+    <div className="card mt-8 p-4">
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink-2">
+          <span className="grid size-6 place-items-center rounded-md bg-lavender text-[11px] font-semibold text-lavender-ink">L</span>
+          QIELend <BadgeCheck className="size-4 text-brand" aria-label="Verified partner" />
+        </span>
+        <span className="rounded-md bg-sunken px-2 py-1 text-[12px] font-medium text-ink-2">Example</span>
+      </div>
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <div>
+          <p className="text-[15px] font-semibold">Supply QUSDC on QIELend</p>
+          <p className="text-[13px] text-muted">Supply at least $10 of QUSDC</p>
+        </div>
+        <p className="shrink-0 font-mono text-lg font-medium tnum">
+          3 <span className="text-[12px] text-muted">QUSDC</span>
+        </p>
+      </div>
+      <div className="mt-3 flex items-center gap-2 rounded-lg bg-success-tint px-3 py-2 text-[13px] font-medium text-success">
+        <Check className="size-4" strokeWidth={2.5} aria-hidden /> Action verified · 0.90 QUSDC claimable
+      </div>
+    </div>
+  );
+}
+
+/** Small example visual for the "For dApps" column. */
+export function DappMetricVisual() {
+  return (
+    <div className="card mt-8 flex items-center justify-between gap-4 border-brand/30 bg-lavender/40 p-4">
+      <div>
+        <p className="text-[12px] font-medium text-lavender-ink">Cost per retained user</p>
+        <p className="mt-1 font-mono text-[28px] leading-none font-medium tnum">$3.42</p>
+        <p className="mt-1.5 text-[12px] text-ink-2">Spend ÷ users who came back</p>
+      </div>
+      <div className="text-right text-[12px] text-ink-2 tnum">
+        <p><span className="font-mono font-medium text-ink">68</span> completed</p>
+        <p><span className="font-mono font-medium text-ink">26</span> came back</p>
+        <span className="mt-2 inline-block rounded-md bg-surface px-2 py-1 font-medium text-ink-2">Example</span>
       </div>
     </div>
   );
