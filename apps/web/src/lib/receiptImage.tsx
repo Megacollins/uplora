@@ -25,7 +25,8 @@ export function receiptImage(r: Receipt | null) {
       RECEIPT_SIZE,
     );
   }
-  const tx = explorerTx(r.returnTx).replace(/^https?:\/\//, "");
+  const host = new URL(explorerTx(r.returnTx)).host;
+  const tx = `tx ${r.returnTx.slice(0, 10)}…${r.returnTx.slice(-6)} on ${host}`;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: 64, background: "#faf9f7", color: "#17151f", fontFamily: "sans-serif" }}>
