@@ -55,7 +55,7 @@ Quest platforms usually pay for clicks and social tasks, which attracts farmers 
 | QIELend | Supply quests (Compound v2 markets) | QUSDC market `0x3EcD3b3fa22Cc251301BA78F4Ba014f78B6FE542` |
 | QIE Oracle | USD minimums | QIE/USD `0x3Bc617cF3A4Bb77003e4c556B87b13D556903D17` |
 | QUSDC | Budgets, fees, rewards | `0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5` |
-| **UploraEscrow** | This project | _add after deploy_ |
+| **UploraEscrow** | This project | [`0x0d8C307303C17cfe4c1Bbe1A023C45B230F6D278`](https://mainnet.qie.digital/address/0x0d8C307303C17cfe4c1Bbe1A023C45B230F6D278) (verified, deploy block 12234723) |
 
 How each address was verified is in [FEASIBILITY.md](FEASIBILITY.md).
 

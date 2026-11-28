@@ -1,13 +1,12 @@
 import type { Address } from "./campaign";
 
 /**
- * UploraEscrow deployment on QIE mainnet.
- * Filled in after `forge script script/Deploy.s.sol`. Until then the app runs in "not deployed" mode
- * and shows no campaign data (it never shows sample data as if it were real).
+ * UploraEscrow deployment on QIE mainnet (deployed 2026-11-28, source verified on the explorer).
+ * Deploy tx 0xdbc4ef4823cc0c2c6e48cbdfbd373eb30e1298c76a1ce493dae9efa82be472cc.
  */
 export const DEPLOYMENT: { escrow: Address | null; deployBlock: bigint } = {
-  escrow: null,
-  deployBlock: 0n,
+  escrow: "0x0d8C307303C17cfe4c1Bbe1A023C45B230F6D278",
+  deployBlock: 12234723n,
 };
 
 /** The configured escrow address: env override first, then DEPLOYMENT. Null until deployed. */
