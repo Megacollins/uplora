@@ -53,6 +53,8 @@ export type CampaignMetadata = {
 export const VERIFIED_PARTNERS: Record<string, string> = {
   "www.dex.qie.digital": "QIEDex",
   "dex.qie.digital": "QIEDex",
+  "www.swap.dex.qie.digital": "QIEDex",
+  "swap.dex.qie.digital": "QIEDex",
   "www.qielend.qie.digital": "QIELend",
   "qielend.qie.digital": "QIELend",
 };
@@ -69,7 +71,7 @@ export function partnerVerification(url: string): { verified: boolean; host: str
 export const ACTION_TEMPLATES = {
   qiedex_swap: {
     label: "QIEDex swap",
-    partner: { name: "QIEDex", url: "https://www.dex.qie.digital/#/swap" },
+    partner: { name: "QIEDex", url: "https://www.swap.dex.qie.digital/swap" },
     describe: (a: Extract<ActionConfig, { kind: "qiedex_swap" }>) => `Swap at least $${a.minUsd} on QIEDex`,
   },
   qielend_supply: {
