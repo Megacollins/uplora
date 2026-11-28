@@ -35,7 +35,7 @@ export async function GET(req: Request) {
     const users = [...new Set([...list, ...feed].map((p) => p.user))];
     const flags = new Map(await Promise.all(users.map(async (u) => [u, await qieIdHolder(u)] as const)));
     const withId = (p: Participant) => ({ ...p, qieId: flags.get(p.user) ?? null });
-    return json({ deployed: true, total: all.length, participants: list.map(withId), feed: feed.map(withId) }, { cache: 30 });
+    return json({ deployed: true, total: all.length, participants: list.map(withId), feed: feed.map(withId) }, id === undefined ? { cache: 30 } : undefined);
   } catch (e) {
     return errorResponse(e);
   }

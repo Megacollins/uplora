@@ -57,6 +57,8 @@ export function useClaim(campaignId: string) {
           qc.invalidateQueries({ queryKey: ["user"] }),
           qc.invalidateQueries({ queryKey: ["campaigns"] }),
           qc.invalidateQueries({ queryKey: ["leaderboard"] }),
+          qc.invalidateQueries({ queryKey: ["returns"] }),
+          qc.invalidateQueries({ queryKey: ["stats"] }),
         ]);
         return { stage, amount, txHash: hash };
       } catch (e) {

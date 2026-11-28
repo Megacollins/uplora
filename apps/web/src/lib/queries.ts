@@ -167,11 +167,13 @@ export type ParticipantJson = {
 };
 export type ReturnsJson = { deployed: boolean; participants?: ParticipantJson[]; feed?: ParticipantJson[]; total?: number };
 
-export function useReturns(campaignId?: string) {
+/** Participants and return feed. Re-checks every 5s while `pollWhile(data)` is true, e.g. until a fresh claim is indexed. */
+export function useReturns(campaignId?: string, opts: { pollWhile?: (d: ReturnsJson | undefined) => boolean } = {}) {
   return useQuery({
     queryKey: ["returns", campaignId ?? "all"],
     queryFn: () => api<ReturnsJson>(`/api/returns${campaignId ? `?campaign=${campaignId}` : ""}`),
     staleTime: 30_000,
+    refetchInterval: (q) => (opts.pollWhile?.(q.state.data) ? 5_000 : false),
   });
 }
 

@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { campaignView, STATUS_LABEL } from "@/lib/campaign";
 import { ESCROW_ADDRESS } from "@/lib/chain";
 import { explorerAddress, fmtDate, fmtToken } from "@/lib/format";
-import { useCampaign, useQuestStatus, useReturns, useUser } from "@/lib/queries";
+import { useCampaign, useQuestStatus, useReturns, useUser, type ReturnsJson } from "@/lib/queries";
 import { useWallet } from "@/lib/wallet";
 
 export default function QuestPage() {
@@ -26,7 +26,10 @@ export default function QuestPage() {
   const sq = useQuestStatus(id, w.address);
   const { claim, busy } = useClaim(id);
   const me = useUser(w.address);
-  const returns = useReturns(id);
+  const mine = (data: ReturnsJson | undefined) => (w.address ? data?.participants?.find((p) => p.user.toLowerCase() === w.address!.toLowerCase()) : undefined);
+  // after the return claim, keep checking until the indexer has it, so the receipt never shows a "not yet" image
+  const returns = useReturns(id, { pollWhile: (d) => !!sq.data?.retentionClaimed && mine(d)?.returnedAt == null });
+  const myReturn = mine(returns.data);
   const [celebrate, setCelebrate] = useState<ClaimResult | null>(null);
 
   // "reward unlocked" moment when the retention reward becomes claimable while the page is open
@@ -169,16 +172,14 @@ export default function QuestPage() {
           {s && s.completionClaimed && !s.retentionClaimed && (s.state === "retention_period" || s.state === "retention_waiting") && (
             <WaitingState retentionAmt={v.retention} opensAt={s.retentionOpensAt} partnerName={v.partnerName} partnerUrl={v.partnerUrl} />
           )}
-          {s?.retentionClaimed && w.address && (
-            <ReturnReceiptCard
-              campaignId={id}
-              user={w.address}
-              dApp={v.partnerName}
-              hoursAway={returns.data?.participants?.find((p) => p.user.toLowerCase() === w.address!.toLowerCase())?.hoursAway ?? 0}
-              earned={v.reward}
-              linkToPage
-            />
-          )}
+          {s?.retentionClaimed && w.address && myReturn?.returnedAt != null ? (
+            <ReturnReceiptCard campaignId={id} user={w.address} dApp={v.partnerName} hoursAway={myReturn.hoursAway ?? 0} earned={fmtToken(myReturn.earned)} linkToPage />
+          ) : s?.retentionClaimed && w.address ? (
+            <div className="card flex items-center gap-3 p-5 text-[13px] text-muted" role="status">
+              <span className="size-4 animate-spin rounded-full border-2 border-line-strong border-t-brand" aria-hidden />
+              Preparing your return receipt from the chain…
+            </div>
+          ) : null}
           <div className="card p-5">
             <h2 className="text-[15px] font-semibold">Your progress</h2>
             <AnimatePresence>
