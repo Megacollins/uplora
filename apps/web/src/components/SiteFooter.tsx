@@ -34,8 +34,9 @@ export function SiteFooter() {
       ],
     },
     {
-      title: "QIE community",
+      title: "Community",
       links: [
+        { label: "Uplora on X (@UploraApp)", href: LINKS.uploraX, ext: true },
         { label: "QIE on X", href: LINKS.qieX, ext: true },
         { label: "QIE on Telegram", href: LINKS.qieTelegram, ext: true },
       ],
@@ -49,8 +50,21 @@ export function SiteFooter() {
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted">Verifiable, retention-based growth for dApps on QIE.</p>
           <p className="mt-6 inline-flex items-center gap-2 rounded-md border border-line px-2.5 py-1 text-[12px] font-medium text-ink-2">
-            <span className="size-1.5 rounded-full bg-brand" aria-hidden /> Built on QIE Mainnet
+            <span className="size-1.5 rounded-full bg-success" aria-hidden /> Live on QIE Mainnet
           </p>
+          {escrow && (
+            <p className="mt-4 text-[12px] text-muted">
+              Escrow contract
+              <a
+                href={explorerAddress(escrow)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 flex min-h-11 items-center font-mono text-[12px] break-all text-ink-2 hover:text-brand lg:min-h-0"
+              >
+                {escrow}
+              </a>
+            </p>
+          )}
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>

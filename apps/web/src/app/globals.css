@@ -150,6 +150,16 @@
   transform: none;
 }
 
+/* progress bars fill when their section comes into view */
+.bar-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out) 150ms;
+}
+.is-in .bar-fill {
+  transform: scaleX(1);
+}
+
 /* one soft pulse when something becomes actionable */
 .pulse-once {
   animation: pulse-once 900ms var(--ease-out) 1;
@@ -184,7 +194,8 @@
   .ticker {
     overflow-x: auto;
   }
-  .reveal {
+  .reveal,
+  .bar-fill {
     opacity: 1;
     transform: none;
   }

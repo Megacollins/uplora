@@ -1,22 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { StatsJson } from "@/lib/queries";
+import type { ReturnsJson, StatsJson } from "@/lib/queries";
 
-let shared: Promise<StatsJson | null> | null = null;
+const shared = new Map<string, Promise<unknown>>();
 
-/** /api/stats fetched once per page load and shared, without React Query, so the landing page stays light. */
-export function useStatsLite(): StatsJson | null {
-  const [data, setData] = useState<StatsJson | null>(null);
+/** GET once per page load and share between components, without React Query, so the landing page stays light. */
+function useLite<T>(path: string): { data: T | null; loaded: boolean } {
+  const [state, setState] = useState<{ data: T | null; loaded: boolean }>({ data: null, loaded: false });
   useEffect(() => {
     let live = true;
-    shared ??= fetch("/api/stats")
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
-    shared.then((d) => live && setData(d));
+    if (!shared.has(path))
+      shared.set(
+        path,
+        fetch(path)
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      );
+    (shared.get(path) as Promise<T | null>).then((d) => live && setState({ data: d, loaded: true }));
     return () => {
       live = false;
     };
-  }, []);
-  return data;
+  }, [path]);
+  return state;
+}
+
+export function useStatsLite(): StatsJson | null {
+  return useLite<StatsJson>("/api/stats").data;
+}
+
+export function useStatsLiteState() {
+  return useLite<StatsJson>("/api/stats");
+}
+
+export function useReturnsLite() {
+  return useLite<ReturnsJson>("/api/returns");
 }
