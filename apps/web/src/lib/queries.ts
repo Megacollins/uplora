@@ -141,6 +141,8 @@ export function useLeaderboard() {
 export type StatsJson = {
   deployed: boolean;
   campaigns?: number;
+  activeCampaigns?: number;
+  escrowBalance?: string | null;
   completions?: number;
   retained?: number;
   users?: number;
@@ -149,6 +151,29 @@ export type StatsJson = {
   costPerRetainedUser?: string | null;
   partners?: { name: string; url: string }[];
 };
+
+export type ParticipantJson = {
+  campaignId: string;
+  user: string;
+  dApp: string;
+  completedAt: number;
+  completionTx: string;
+  returnedAt: number | null;
+  returnTx: string | null;
+  hoursAway: number | null;
+  returnAmount: string | null;
+  earned: string;
+  qieId: boolean | null;
+};
+export type ReturnsJson = { deployed: boolean; participants?: ParticipantJson[]; feed?: ParticipantJson[]; total?: number };
+
+export function useReturns(campaignId?: string) {
+  return useQuery({
+    queryKey: ["returns", campaignId ?? "all"],
+    queryFn: () => api<ReturnsJson>(`/api/returns${campaignId ? `?campaign=${campaignId}` : ""}`),
+    staleTime: 30_000,
+  });
+}
 
 export function useStats() {
   return useQuery({ queryKey: ["stats"], queryFn: () => api<StatsJson>("/api/stats"), staleTime: 60_000 });

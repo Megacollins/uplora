@@ -9,8 +9,8 @@
   --color-canvas: #faf9f7;
   --color-surface: #ffffff;
   --color-sunken: #f4f2ef;
-  --color-line: #e8e5ee;
-  --color-line-strong: #d6d1e0;
+  --color-line: #e9e5df;
+  --color-line-strong: #d7d1c8;
 
   --color-ink: #17151f;
   --color-ink-2: #3b3848;
@@ -35,17 +35,17 @@
   --font-display: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --radius-card: 14px;
+  --radius-card: 16px;
   --radius-control: 10px;
 
   --shadow-card: 0 1px 2px rgb(23 21 31 / 0.04), 0 1px 1px rgb(23 21 31 / 0.02);
   --shadow-raised: 0 8px 24px -12px rgb(23 21 31 / 0.18), 0 2px 6px rgb(23 21 31 / 0.05);
-  --shadow-pop: 0 24px 48px -20px rgb(40 24 110 / 0.28), 0 4px 12px rgb(23 21 31 / 0.06);
+  --shadow-pop: 0 12px 32px -18px rgb(40 24 110 / 0.18), 0 2px 6px rgb(23 21 31 / 0.04);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* type scale */
-  --text-display: 4.5rem;
+  --text-display: 5.25rem;
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.02em;
   --text-metric: 1.75rem;
@@ -78,6 +78,9 @@
   h3 {
     letter-spacing: -0.015em;
   }
+  .font-display {
+    letter-spacing: -0.02em;
+  }
 }
 
 @utility tnum {
@@ -105,6 +108,88 @@
   }
   to {
     background-position: -200% 0;
+  }
+}
+
+/* return arcs draw in once */
+.arc-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arc-draw 600ms var(--ease-out) forwards;
+}
+@keyframes arc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* return feed ticker: slow, pauses on hover and keyboard focus */
+.ticker-track {
+  animation: ticker 60s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* sections fade in and rise 8px when they enter the viewport (class added by <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 250ms var(--ease-out),
+    transform 250ms var(--ease-out);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* one soft pulse when something becomes actionable */
+.pulse-once {
+  animation: pulse-once 900ms var(--ease-out) 1;
+}
+@keyframes pulse-once {
+  0% {
+    box-shadow: 0 0 0 0 rgb(74 47 191 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(74 47 191 / 0);
+  }
+}
+
+/* cards that lift on hover */
+.lift {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  .ticker {
+    overflow-x: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .lift:hover {
+    transform: none;
   }
 }
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
-import { campaignStats, getClient, getIndex, VerifyError, type IndexedCampaign } from "@uplora/worker";
+import { getAddress } from "viem";
+import { campaignStats, getClient, getIndex, participants, VerifyError, type IndexedCampaign } from "@uplora/worker";
 
 export const client = () => getClient();
 
@@ -41,4 +42,36 @@ export function rateLimited(key: string, max: number, windowMs: number): boolean
   }
   h.n += 1;
   return h.n > max;
+}
+
+export type Receipt = {
+  campaignId: string;
+  user: `0x${string}`;
+  quest: string;
+  dApp: string;
+  hoursAway: number;
+  earned: string;
+  returnTx: `0x${string}`;
+  returnedAt: number;
+};
+
+/** Return receipt from on-chain claims, or null if this user has not claimed the retention share. */
+export async function getReceipt(id: string, user: string): Promise<Receipt | null> {
+  if (!/^\d+$/.test(id) || !/^0x[0-9a-fA-F]{40}$/.test(user)) return null;
+  const index = await loadIndex();
+  if (!index) return null;
+  const addr = getAddress(user);
+  const p = participants(index, BigInt(id)).find((x) => x.user === addr);
+  if (!p || p.returnedAt === null || !p.returnTx) return null;
+  const c = index.campaigns.get(id);
+  return {
+    campaignId: id,
+    user: addr,
+    quest: c?.metadata?.title ?? `Campaign #${id}`,
+    dApp: p.dApp,
+    hoursAway: p.hoursAway ?? 0,
+    earned: p.earned,
+    returnTx: p.returnTx,
+    returnedAt: p.returnedAt,
+  };
 }

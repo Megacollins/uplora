@@ -18,6 +18,9 @@ export function escrowAddressConfig(): Address | null {
 /** Public links used across the site. Only real destinations go here. */
 export const LINKS = {
   github: "https://github.com/Megacollins/uplora",
+  uploraX: "https://x.com/UploraApp",
+  uploraXHandle: "UploraApp",
+  site: "https://uplora.vercel.app",
   qieWallet: "https://www.qiewallet.me/",
   qieId: "https://id.qie.digital/",
   qieDex: "https://www.dex.qie.digital/",

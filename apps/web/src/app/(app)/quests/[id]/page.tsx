@@ -3,17 +3,20 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, BadgeCheck, Gift, Info, ShieldAlert, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, ExternalLink, Gift, Info, ShieldAlert, ShieldCheck, Wallet } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ErrorState } from "@/components/ErrorState";
 import { QuestProgress } from "@/components/quest/QuestProgress";
 import { RewardCelebration } from "@/components/quest/RewardCelebration";
+import { ReturnReceiptCard } from "@/components/quest/ReturnReceipt";
+import { WaitingState } from "@/components/quest/WaitingState";
 import { useClaim, type ClaimResult } from "@/components/quest/useClaim";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { campaignView, STATUS_LABEL } from "@/lib/campaign";
-import { fmtDate, fmtToken } from "@/lib/format";
-import { useCampaign, useQuestStatus } from "@/lib/queries";
+import { ESCROW_ADDRESS } from "@/lib/chain";
+import { explorerAddress, fmtDate, fmtToken } from "@/lib/format";
+import { useCampaign, useQuestStatus, useReturns, useUser } from "@/lib/queries";
 import { useWallet } from "@/lib/wallet";
 
 export default function QuestPage() {
@@ -22,6 +25,8 @@ export default function QuestPage() {
   const w = useWallet();
   const sq = useQuestStatus(id, w.address);
   const { claim, busy } = useClaim(id);
+  const me = useUser(w.address);
+  const returns = useReturns(id);
   const [celebrate, setCelebrate] = useState<ClaimResult | null>(null);
 
   // "reward unlocked" moment when the retention reward becomes claimable while the page is open
@@ -53,8 +58,22 @@ export default function QuestPage() {
 
   return (
     <div>
-      <Link href="/quests" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink">
-        <ArrowLeft className="size-4" /> All quests
+      {/* phones: app-style header with back arrow, title and QIE ID chip */}
+      <div className="-mt-2 grid grid-cols-[44px_1fr_auto] items-center md:hidden">
+        <Link href="/quests" aria-label="Back to all quests" className="grid size-11 place-items-center rounded-lg text-ink-2 hover:bg-sunken">
+          <ArrowLeft className="size-5" strokeWidth={1.5} />
+        </Link>
+        <p className="text-center text-[15px] font-semibold">Quest</p>
+        {me.data?.qieIdHolder ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-lavender px-2.5 py-1 text-[12px] font-medium text-lavender-ink">
+            <BadgeCheck className="size-3.5" strokeWidth={1.5} aria-hidden /> QIE ID
+          </span>
+        ) : (
+          <span className="w-11" aria-hidden />
+        )}
+      </div>
+      <Link href="/quests" className="hidden items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink md:inline-flex">
+        <ArrowLeft className="size-4" strokeWidth={1.5} /> All quests
       </Link>
 
       <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
@@ -65,7 +84,7 @@ export default function QuestPage() {
             <Badge tone="outline" className="capitalize">{v.category}</Badge>
             <span className="text-[13px] text-muted">{v.timeLeft}</span>
           </div>
-          <h1 className="mt-3 font-display text-[36px] leading-[1.05] tracking-[-0.01em] md:text-[44px]">{v.title}</h1>
+          <h1 className="mt-3 font-display text-[38px] leading-[1.05] tracking-[-0.02em] md:text-[48px]">{v.title}</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-2">{v.description}</p>
 
           <div className="card mt-6 p-5">
@@ -132,13 +151,34 @@ export default function QuestPage() {
 
           <p className="mt-6 flex items-start gap-2 text-[13px] text-muted">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-faint" />
-            Verification reads QIE Mainnet directly. You never submit screenshots or forms. Rewards sit in escrow at{" "}
-            {fmtToken(c.stats.available)} QUSDC available plus {fmtToken(c.stats.reserved)} reserved for returning users.
+            <span>
+              Verification reads QIE Mainnet directly. You never submit screenshots or forms. This campaign&apos;s escrow has{" "}
+              <span className="font-mono tnum">{fmtToken(c.stats.available)}</span> QUSDC available plus <span className="font-mono tnum">{fmtToken(c.stats.reserved)}</span> reserved for
+              returning users.{" "}
+              {ESCROW_ADDRESS && (
+                <a href={explorerAddress(ESCROW_ADDRESS)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-brand hover:underline">
+                  View escrow <ExternalLink className="size-3" strokeWidth={1.5} />
+                </a>
+              )}
+            </span>
           </p>
         </div>
 
         {/* right: your progress */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          {s && s.completionClaimed && !s.retentionClaimed && (s.state === "retention_period" || s.state === "retention_waiting") && (
+            <WaitingState retentionAmt={v.retention} opensAt={s.retentionOpensAt} partnerName={v.partnerName} partnerUrl={v.partnerUrl} />
+          )}
+          {s?.retentionClaimed && w.address && (
+            <ReturnReceiptCard
+              campaignId={id}
+              user={w.address}
+              dApp={v.partnerName}
+              hoursAway={returns.data?.participants?.find((p) => p.user.toLowerCase() === w.address!.toLowerCase())?.hoursAway ?? 0}
+              earned={v.reward}
+              linkToPage
+            />
+          )}
           <div className="card p-5">
             <h2 className="text-[15px] font-semibold">Your progress</h2>
             <AnimatePresence>
@@ -184,18 +224,23 @@ export default function QuestPage() {
                   <QuestProgress status={s} completionAmt={v.completion} retentionAmt={v.retention} />
                   <p className="mt-5 rounded-lg bg-sunken px-3 py-2.5 text-[13px] text-ink-2">{s.message}</p>
                   {(s.state === "completion_claimable" || s.state === "retention_claimable") && (
-                    <Button
-                      size="lg"
-                      className="mt-4 w-full"
-                      loading={!!busy}
-                      onClick={() => onClaim(s.state === "completion_claimable" ? 0 : 1)}
-                    >
-                      {busyLabel ?? `Claim ${s.state === "completion_claimable" ? v.completion : v.retention} QUSDC`}
-                    </Button>
+                    <>
+                      <div className="h-20 md:hidden" aria-hidden />
+                      <div className="max-md:fixed max-md:inset-x-0 max-md:bottom-[calc(3.5rem+env(safe-area-inset-bottom))] max-md:z-30 max-md:border-t max-md:border-line max-md:bg-surface/95 max-md:p-3 max-md:backdrop-blur">
+                        <Button
+                          size="lg"
+                          className={`w-full md:mt-4 ${unlocked ? "pulse-once" : ""}`}
+                          loading={!!busy}
+                          onClick={() => onClaim(s.state === "completion_claimable" ? 0 : 1)}
+                        >
+                          {busyLabel ?? `Claim ${s.state === "completion_claimable" ? v.completion : v.retention} QUSDC`}
+                        </Button>
+                      </div>
+                    </>
                   )}
-                  {(s.state === "eligible" || s.state === "retention_waiting") && (
+                  {s.state === "eligible" && (
                     <a href={v.partnerUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line-strong text-sm font-medium hover:bg-sunken/50">
-                      {s.state === "eligible" ? "Do it on" : "Return to"} {v.partnerName} <ArrowUpRight className="size-4" />
+                      Do it on {v.partnerName} <ArrowUpRight className="size-4" />
                     </a>
                   )}
                   <p className="mt-3 text-center text-[12px] text-muted">

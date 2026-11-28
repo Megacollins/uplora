@@ -1,4 +1,6 @@
-import { errorResponse, json, loadIndex } from "@/lib/server";
+import { ADDRESSES, erc20Abi } from "@uplora/shared";
+import { campaignStats } from "@uplora/worker";
+import { client, errorResponse, json, loadIndex } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +21,13 @@ export async function GET() {
         [...index.campaigns.values()].filter((c) => c.metadata).map((c) => [c.metadata!.partner.name, c.metadata!.partner.url]),
       ),
     ].map(([name, url]) => ({ name, url }));
+    const activeCampaigns = [...index.campaigns.values()].filter((c) => campaignStats(index, c).status === "live").length;
+    // QUSDC actually held by the escrow contract right now (null if the read fails; the page then shows "—")
+    const escrowBalance = await client()
+      .readContract({ address: ADDRESSES.QUSDC, abi: erc20Abi, functionName: "balanceOf", args: [index.escrow] })
+      .catch(() => null);
     return json(
-      { deployed: true, campaigns: index.campaigns.size, completions, retained, users, rewardsPaid, fees, costPerRetainedUser, partners, syncedTo: index.syncedTo },
+      { deployed: true, campaigns: index.campaigns.size, activeCampaigns, escrowBalance, completions, retained, users, rewardsPaid, fees, costPerRetainedUser, partners, syncedTo: index.syncedTo },
       { cache: 30 },
     );
   } catch (e) {
