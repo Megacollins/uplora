@@ -24,6 +24,8 @@ export default function DiscoverPage() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("all");
   const [showEnded, setShowEnded] = useState(false);
+  // "new" is relative to when the page opened, so filtering stays pure during render
+  const [openedAt] = useState(() => Math.floor(Date.now() / 1000));
 
   const list = useMemo(() => {
     const all = (q.data?.campaigns ?? []).filter((c) => c.metadata);
@@ -33,21 +35,21 @@ export default function DiscoverPage() {
       if (!showEnded && (v.status === "ended" || v.status === "full")) return false;
       if (term && !`${v.title} ${v.partnerName} ${v.action} ${v.description}`.toLowerCase().includes(term)) return false;
       if (filter === "defi") return ["defi", "trading", "lending"].includes(v.category);
-      if (filter === "new") return v.category === "new" || Date.now() / 1000 - c.createdAt < 7 * 86400;
+      if (filter === "new") return v.category === "new" || openedAt - c.createdAt < 7 * 86400;
       if (filter === "ending") return v.endsSoon;
       return true;
     });
     if (filter === "highest") out = [...out].sort((a, b) => Number(BigInt(b.rewardPerUser) - BigInt(a.rewardPerUser)));
     return out;
-  }, [q.data, query, filter, showEnded]);
+  }, [q.data, query, filter, showEnded, openedAt]);
 
   const liveCount = (q.data?.campaigns ?? []).filter((c) => c.stats.status === "live").length;
 
   return (
     <div>
       <div className="flex flex-col gap-1">
-        <h1 className="font-display text-[40px] leading-none tracking-[-0.01em] md:text-5xl">Quests</h1>
-        <p className="text-[15px] text-muted">
+        <h1 className="font-display text-[40px] leading-none tracking-[-0.02em] md:text-[52px]">Quests</h1>
+        <p className="mt-2 text-[15px] leading-[1.6] text-muted">
           Use QIE dApps, get paid in QUSDC, and earn the larger share when you come back.
           {q.data?.deployed && <span className="tnum"> {liveCount} live now.</span>}
         </p>
@@ -76,7 +78,7 @@ export default function DiscoverPage() {
               role="tab"
               aria-selected={filter === f.key}
               onClick={() => setFilter(f.key)}
-              className={`h-9 shrink-0 rounded-lg border px-3 text-[13px] font-medium transition-colors ${
+              className={`h-11 shrink-0 rounded-lg border px-3.5 text-[13px] font-medium transition-colors ${
                 filter === f.key ? "border-brand bg-lavender text-lavender-ink" : "border-line bg-surface text-ink-2 hover:border-line-strong"
               }`}
             >
@@ -84,7 +86,7 @@ export default function DiscoverPage() {
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-[13px] text-muted md:ml-auto">
+        <label className="flex min-h-11 items-center gap-2 text-[13px] text-muted md:ml-auto">
           <input type="checkbox" checked={showEnded} onChange={(e) => setShowEnded(e.target.checked)} className="size-4 accent-[var(--color-brand)]" />
           Show ended
         </label>

@@ -14,7 +14,7 @@ export function QuestCard({ c }: { c: CampaignJson }) {
     <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}>
       <Link
         href={`/quests/${c.id}`}
-        className="card group flex h-full flex-col p-5 transition-shadow duration-200 hover:shadow-[var(--shadow-raised)]"
+        className="card lift group flex h-full flex-col p-5 hover:border-line-strong"
       >
         <div className="flex items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-ink-2">

@@ -16,13 +16,15 @@ import { Input } from "@/components/ui/Field";
 import { campaignView, STATUS_LABEL } from "@/lib/campaign";
 import { ESCROW_ADDRESS, publicClient } from "@/lib/chain";
 import { explorerAddress, explorerTx, fmtDate, fmtDuration, fmtPct, fmtToken, shortAddr } from "@/lib/format";
-import { useCampaign } from "@/lib/queries";
+import { useCampaign, useReturns } from "@/lib/queries";
+import { ReturnArcs } from "@/components/returns/ReturnArcs";
 import { useTx } from "@/lib/useTx";
 import { useWallet } from "@/lib/wallet";
 
 export default function CampaignAdminPage() {
   const { id } = useParams<{ id: string }>();
   const q = useCampaign(id);
+  const rq = useReturns(id);
   const w = useWallet();
   const { send, pending } = useTx();
   const [topUp, setTopUp] = useState("");
@@ -108,6 +110,18 @@ export default function CampaignAdminPage() {
         <Metric label="Retained users" value={s.retained} />
         <Metric label="Retention rate" value={s.retentionRate === null ? null : s.retentionRate * 100} format={(n) => `${n.toFixed(0)}%`} empty="—" hint="Returned ÷ completed" />
         <Metric label="Completion rate" value={s.slotsFilled === null ? null : s.slotsFilled * 100} format={(n) => `${n.toFixed(0)}%`} empty="No cap set" hint="Completions ÷ participant cap" />
+      </div>
+
+      <div className="card mt-6 p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-sm font-semibold">Who came back</h3>
+          <p className="text-[12px] text-muted">
+            <span className="font-mono text-ink tnum">{s.retained}</span> of <span className="font-mono text-ink tnum">{s.completions}</span> returned
+          </p>
+        </div>
+        <div className="mt-5">
+          <ReturnArcs participants={rq.data?.participants} loading={rq.isLoading} size="sm" />
+        </div>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
