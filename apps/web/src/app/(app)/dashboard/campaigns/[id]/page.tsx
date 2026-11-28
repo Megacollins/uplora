@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Field";
 import { campaignView, STATUS_LABEL } from "@/lib/campaign";
 import { ESCROW_ADDRESS, publicClient } from "@/lib/chain";
-import { explorerAddress, explorerTx, fmtDate, fmtDuration, fmtPct, fmtToken, shortAddr } from "@/lib/format";
+import { explorerAddress, explorerTx, fmtDate, fmtDuration, fmtToken, shortAddr } from "@/lib/format";
 import { useCampaign, useReturns } from "@/lib/queries";
 import { ReturnArcs } from "@/components/returns/ReturnArcs";
 import { useTx } from "@/lib/useTx";
@@ -28,6 +28,8 @@ export default function CampaignAdminPage() {
   const w = useWallet();
   const { send, pending } = useTx();
   const [topUp, setTopUp] = useState("");
+  // read the clock once per page view, not during every render
+  const [now] = useState(() => Math.floor(Date.now() / 1000));
 
   const participants = useMemo(() => {
     const rows = new Map<string, { user: string; completedAt?: number; returnedAt?: number; paid: bigint; tx: string }>();
@@ -56,7 +58,6 @@ export default function CampaignAdminPage() {
   const s = c.stats;
   const st = STATUS_LABEL[v.status];
   const isOwner = w.address === c.owner;
-  const now = Math.floor(Date.now() / 1000);
   const refundOpensAt = c.endTime + CLAIM_GRACE_SECONDS;
   const canRefund = now >= refundOpensAt && BigInt(s.available) + (now >= c.endTime + c.retentionWindow + CLAIM_GRACE_SECONDS ? BigInt(s.reserved) : 0n) > 0n;
   const running = now < c.endTime;

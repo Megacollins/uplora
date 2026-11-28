@@ -210,6 +210,17 @@ async function main() {
   expect(stats.costPerRetainedUser === "1500000", "cost per retained user = 1.5 QUSDC (1 reward + 0.5 fee)");
   expect(stats.available === "8500000", "8.5 QUSDC still available");
 
+  step("Return arcs, feed and receipt data");
+  const { participants, returnFeed } = await import("../src/index");
+  const ps = participants(index, 1n);
+  const me = ps.find((p) => p.user === getAddress(USER.address));
+  expect(ps.length === 1 && !!me, "one participant (one arc) for the user");
+  expect(me!.returnedAt !== null && !!me!.returnTx, "marked as returned, with the return tx");
+  expect(me!.earned === "1000000", "earned 1 QUSDC in total (0.3 + 0.7)");
+  expect(me!.hoursAway !== null && me!.hoursAway >= 1, `hours away = ${me!.hoursAway}h`);
+  const feed = returnFeed(index);
+  expect(feed.length === 1 && feed[0].returnAmount === "700000", "return feed has exactly the 0.7 QUSDC return");
+
   console.log("\nAll end-to-end checks passed.");
 }
 

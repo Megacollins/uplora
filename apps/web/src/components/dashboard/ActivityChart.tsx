@@ -17,7 +17,7 @@ export function ActivityChart({ claims, from, to }: { claims: ClaimJson[]; from:
   const days = useMemo(() => {
     const start = new Date(from * 1000);
     start.setUTCHours(0, 0, 0, 0);
-    const end = Math.min(to, Date.now() / 1000);
+    const end = to; // callers pass min(campaign end + window, now)
     const out: Day[] = [];
     for (let t = start.getTime(); t <= end * 1000 && out.length < 60; t += 86_400_000) {
       const d = new Date(t);
