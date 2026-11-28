@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ADDRESSES, POINTS_FORMULA_TEXT, explorerAddress } from "@uplora/shared";
+import { ADDRESSES, POINTS_FORMULA_TEXT, escrowAddressConfig, explorerAddress } from "@uplora/shared";
 
 export const metadata: Metadata = { title: "Docs" };
 
-const ESCROW = process.env.NEXT_PUBLIC_ESCROW_ADDRESS;
+const ESCROW = escrowAddressConfig();
 
 const rows: [string, string, string][] = [
   ["UploraEscrow", ESCROW ?? "Not deployed yet", "Campaign budgets, claims, refunds"],

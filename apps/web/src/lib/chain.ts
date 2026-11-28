@@ -1,5 +1,5 @@
 import { createPublicClient, defineChain, fallback, http } from "viem";
-import { QIE_MAINNET } from "@uplora/shared";
+import { QIE_MAINNET, escrowAddressConfig } from "@uplora/shared";
 
 export const qie = defineChain({
   id: QIE_MAINNET.id,
@@ -15,4 +15,5 @@ export const publicClient = createPublicClient({
   transport: fallback(QIE_MAINNET.rpcUrls.map((u) => http(u, { timeout: 12_000 }))),
 });
 
-export const ESCROW_ADDRESS = (process.env.NEXT_PUBLIC_ESCROW_ADDRESS || null) as `0x${string}` | null;
+/** The deployed UploraEscrow: NEXT_PUBLIC_ESCROW_ADDRESS if set, otherwise the address in packages/shared DEPLOYMENT. */
+export const ESCROW_ADDRESS = escrowAddressConfig() as `0x${string}` | null;
