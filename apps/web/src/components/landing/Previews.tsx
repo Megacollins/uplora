@@ -1,4 +1,11 @@
 import { BadgeCheck, Check, Clock, Repeat2 } from "lucide-react";
+import {
+  EXAMPLE_QUEST as Q,
+  exampleCompletionReward,
+  exampleRetentionReward,
+  fmtExampleAmount as amt,
+  fmtExampleUsd as usd,
+} from "@/lib/exampleQuest";
 
 /** Product preview for the hero. Static illustration of the real UI, labelled as a preview. */
 export function HeroPreview() {
@@ -11,27 +18,29 @@ export function HeroPreview() {
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-[13px] font-medium text-ink-2">
               <span className="grid size-6 place-items-center rounded-md bg-lavender text-[11px] font-semibold text-lavender-ink">Q</span>
-              QIEDex <BadgeCheck className="size-4 text-brand" />
+              {Q.partner} <BadgeCheck className="size-4 text-brand" />
             </span>
             <span className="rounded-md bg-sunken px-2 py-1 text-[12px] font-medium text-ink-2">Example</span>
           </div>
-          <p className="mt-4 text-[16px] font-semibold tracking-[-0.01em]">Make your first swap on QIEDex</p>
-          <p className="mt-1 text-sm text-muted">Swap at least $5 on QIEDex</p>
+          <p className="mt-4 text-[16px] font-semibold tracking-[-0.01em]">{Q.title}</p>
+          <p className="mt-1 text-sm text-muted">Swap at least {usd(Q.minSwapUsd)} on {Q.partner}</p>
           <p className="mt-5 text-[12px] text-muted">Total reward</p>
           <p className="font-mono text-[22px] leading-none font-medium tnum">
-            2 <span className="text-[13px] text-muted">QUSDC</span>
+            {amt(Q.totalReward)} <span className="text-[13px] text-muted">{Q.token}</span>
           </p>
           <div className="mt-3 flex h-1.5 gap-[2px] overflow-hidden rounded-full bg-sunken">
-            <div className="w-[30%] bg-brand" />
-            <div className="w-[70%] bg-lavender-2" />
+            <div className="bg-brand" style={{ width: `${Q.completionPct}%` }} />
+            <div className="bg-lavender-2" style={{ width: `${100 - Q.completionPct}%` }} />
           </div>
           <div className="mt-2 flex items-center justify-between text-[12px] tnum">
-            <span className="font-medium text-ink-2">0.60 of 2 QUSDC claimed</span>
-            <span className="text-muted">1.40 on return</span>
+            <span className="font-medium text-ink-2">
+              {amt(exampleCompletionReward)} of {amt(Q.totalReward)} {Q.token} claimed
+            </span>
+            <span className="text-muted">{amt(exampleRetentionReward)} on return</span>
           </div>
           <div className="mt-auto flex gap-4 border-t border-line pt-4 text-[12px] text-muted max-sm:mt-5">
-            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />4d left</span>
-            <span className="inline-flex items-center gap-1"><Repeat2 className="size-3.5" />Return after 24h</span>
+            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{Q.daysLeft}d left</span>
+            <span className="inline-flex items-center gap-1"><Repeat2 className="size-3.5" />Return after {Q.returnAfterHours}h</span>
           </div>
         </div>
         {/* progress */}
@@ -39,11 +48,11 @@ export function HeroPreview() {
           <p className="text-sm font-semibold">Your progress</p>
           <ol className="mt-4 space-y-3.5">
             {[
-              { t: "Action detected", d: "Swap of $12.40 found", s: "done" },
+              { t: "Action detected", d: `Swap of ${usd(Q.detectedSwapUsd)} found`, s: "done" },
               { t: "Verified on-chain", d: "Priced with QIE Oracle", s: "done" },
-              { t: "Claim 0.60 QUSDC", d: "Paid from escrow", s: "done" },
-              { t: "Retention window", d: "Opens in 23h", s: "active" },
-              { t: "Claim 1.40 QUSDC", d: "", s: "up" },
+              { t: `Claim ${amt(exampleCompletionReward)} ${Q.token}`, d: "Paid from escrow", s: "done" },
+              { t: "Retention window", d: `Opens in ${Q.retentionOpensInHours}h`, s: "active" },
+              { t: `Claim ${amt(exampleRetentionReward)} ${Q.token}`, d: "", s: "up" },
             ].map((x) => (
               <li key={x.t} className="flex gap-3">
                 {x.s === "done" ? (
