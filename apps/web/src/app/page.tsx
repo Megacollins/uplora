@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowLeftRight, ArrowRight, CircleDollarSign, Compass, Fingerprint, Gauge, Landmark, Repeat2, ScanSearch, Wallet, Zap } from "lucide-react";
 import { ADDRESSES, LINKS, explorerAddress } from "@uplora/shared";
 import { SiteFooter } from "@/components/SiteFooter";
-import { MobileTabBar } from "@/components/MobileTabBar";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import { EscrowTrustLine } from "@/components/landing/EscrowTrustLine";
 import { Faq } from "@/components/landing/Faq";
@@ -32,7 +31,7 @@ export default function Landing() {
     <>
       <LandingHeader />
       <RevealObserver />
-      <main id="main" className="overflow-x-clip pb-20 md:pb-0">
+      <main id="main" className="overflow-x-clip">
         {/* hero */}
         <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 md:pt-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -192,7 +191,6 @@ export default function Landing() {
         </section>
       </main>
       <SiteFooter />
-      <MobileTabBar prefetch={false} />
     </>
   );
 }
