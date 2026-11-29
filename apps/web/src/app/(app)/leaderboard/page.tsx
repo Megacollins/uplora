@@ -47,7 +47,7 @@ export default function LeaderboardPage() {
                         <span className={`grid size-7 place-items-center rounded-lg font-mono text-[12px] font-semibold tnum ${i < 3 ? "bg-ink text-white" : "bg-sunken text-ink-2"}`}>{i + 1}</span>
                       </td>
                       <td className="px-3 py-3.5">
-                        <a href={explorerAddress(r.user)} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] hover:text-brand">{shortAddr(r.user)}</a>
+                        <a href={explorerAddress(r.user)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-[13px] hover:text-brand md:min-h-0">{shortAddr(r.user)}</a>
                         {me && <span className="ml-2 text-[12px] font-medium text-brand">You</span>}
                       </td>
                       <td className="hidden px-3 py-3.5 text-right font-mono tnum sm:table-cell">{r.retained}</td>

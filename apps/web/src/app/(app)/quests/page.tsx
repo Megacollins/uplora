@@ -55,8 +55,8 @@ export default function DiscoverPage() {
         </p>
       </div>
 
-      <div className="mt-7 flex flex-col gap-3 md:flex-row md:items-center">
-        <label className="relative flex-1 md:max-w-sm">
+      <div className="mt-7 flex flex-col gap-3 lg:flex-row lg:items-center">
+        <label className="relative flex-1 lg:max-w-sm">
           <span className="sr-only">Search quests</span>
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" aria-hidden />
           <input
@@ -71,7 +71,7 @@ export default function DiscoverPage() {
             </button>
           )}
         </label>
-        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0 md:pb-0" role="tablist" aria-label="Filter quests">
+        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0" role="tablist" aria-label="Filter quests">
           {FILTERS.map((f) => (
             <button
               key={f.key}
@@ -86,7 +86,7 @@ export default function DiscoverPage() {
             </button>
           ))}
         </div>
-        <label className="flex min-h-11 items-center gap-2 text-[13px] text-muted md:ml-auto">
+        <label className="flex min-h-11 items-center gap-2 text-[13px] text-muted lg:ml-auto">
           <input type="checkbox" checked={showEnded} onChange={(e) => setShowEnded(e.target.checked)} className="size-4 accent-[var(--color-brand)]" />
           Show ended
         </label>

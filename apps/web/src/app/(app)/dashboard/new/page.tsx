@@ -242,20 +242,20 @@ export default function NewCampaignPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink">
+      <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink">
         <ArrowLeft className="size-4" /> Dashboard
       </Link>
       <h1 className="mt-4 font-display text-[40px] leading-none tracking-[-0.01em]">Launch a campaign</h1>
       <p className="mt-2 text-[15px] text-muted">Pick an on-chain action, set the reward, fund it. Uplora handles indexing and verification.</p>
 
       {/* stepper */}
-      <ol className="mt-8 flex gap-1.5" aria-label="Steps">
+      <ol className="mt-3 flex gap-1.5 sm:mt-8" aria-label="Steps">
         {STEPS.map((label, i) => (
           <li key={label} className="flex-1">
             <button
               onClick={() => i < step && setStep(i)}
               disabled={i > step}
-              className="group w-full text-left disabled:cursor-default"
+              className="group w-full py-5 text-left disabled:cursor-default sm:py-0"
               aria-current={i === step ? "step" : undefined}
             >
               <span className="block h-1 overflow-hidden rounded-full bg-line">

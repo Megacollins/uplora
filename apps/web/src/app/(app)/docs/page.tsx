@@ -62,7 +62,22 @@ export default function DocsPage() {
       </Section>
 
       <Section title="Contracts on QIE Mainnet">
-        <div className="card overflow-x-auto">
+        <ul className="card divide-y divide-line sm:hidden">
+          {rows.map(([name, addr, role]) => (
+            <li key={name} className="px-4 py-3">
+              <p className="text-sm font-medium">{name}</p>
+              {addr.startsWith("0x") ? (
+                <a href={explorerAddress(addr)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center font-mono text-[12px] break-all text-brand hover:underline">
+                  {addr}
+                </a>
+              ) : (
+                <p className="py-2 text-[13px] text-muted">{addr}</p>
+              )}
+              <p className="text-[13px] text-muted">{role}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="card hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[560px] text-sm">
             <tbody>
               {rows.map(([name, addr, role]) => (

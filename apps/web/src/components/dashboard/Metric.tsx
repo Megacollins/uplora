@@ -32,7 +32,16 @@ export function Metric({
   return (
     <div ref={ref} className={`card p-4 sm:p-5 ${emphasis ? "border-brand/30 bg-lavender/40" : ""}`}>
       <p className={`text-[12px] font-medium ${emphasis ? "text-lavender-ink" : "text-muted"}`}>{label}</p>
-      <p className="mt-2 font-mono text-metric font-medium tnum">{value === null ? <span className="text-faint">{empty ?? "—"}</span> : <motion.span>{text}</motion.span>}</p>
+      {value === null ? (
+        <p className="mt-2 flex min-h-[1.1em] items-center gap-2 text-metric leading-none">
+          <span className="font-mono text-line-strong" aria-hidden>—</span>
+          {empty && empty !== "—" && <span className="font-sans text-[13px] font-medium text-muted">{empty}</span>}
+        </p>
+      ) : (
+        <p className="mt-2 font-mono text-metric font-medium tnum">
+          <motion.span>{text}</motion.span>
+        </p>
+      )}
       {hint && <p className="mt-1 text-[12px] text-muted">{hint}</p>}
     </div>
   );

@@ -79,9 +79,9 @@ export default function QuestPage() {
         <ArrowLeft className="size-4" strokeWidth={1.5} /> All quests
       </Link>
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
+      <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_380px] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-0">
         {/* left: what & why */}
-        <div className="min-w-0">
+        <div className="order-1 min-w-0 lg:col-start-1 lg:row-start-1">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={st.tone}>{st.label}</Badge>
             <Badge tone="outline" className="capitalize">{v.category}</Badge>
@@ -108,8 +108,11 @@ export default function QuestPage() {
               )}
             </div>
           </div>
+        </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {/* details: after progress on small screens, under "What to do" on large */}
+        <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:mt-6">
             <div className="card p-5">
               <h2 className="text-[13px] font-semibold tracking-wide text-faint uppercase">Reward</h2>
               <p className="mt-2 font-mono text-3xl font-medium tnum">
@@ -168,7 +171,7 @@ export default function QuestPage() {
         </div>
 
         {/* right: your progress */}
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <aside className="order-2 space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           {s && s.completionClaimed && !s.retentionClaimed && (s.state === "retention_period" || s.state === "retention_waiting") && (
             <WaitingState retentionAmt={v.retention} opensAt={s.retentionOpensAt} partnerName={v.partnerName} partnerUrl={v.partnerUrl} />
           )}

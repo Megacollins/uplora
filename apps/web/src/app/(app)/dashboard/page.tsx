@@ -89,7 +89,31 @@ export default function DashboardPage() {
               <h2 className="text-sm font-semibold">Campaigns</h2>
               <span className="text-[12px] text-muted tnum">{fmtToken(String(Math.round(totals.available * 1e6)))} QUSDC unallocated</span>
             </div>
-            <div className="overflow-x-auto">
+            <ul className="divide-y divide-line sm:hidden">
+              {mine.map((c) => {
+                const v = campaignView(c);
+                const st = STATUS_LABEL[v.status];
+                return (
+                  <li key={c.id}>
+                    <Link href={`/dashboard/campaigns/${c.id}`} className="block px-5 py-4 transition-colors hover:bg-sunken/50">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-medium">{v.title}</p>
+                          <p className="text-[12px] text-muted">{v.action}</p>
+                        </div>
+                        <Badge tone={st.tone}>{st.label}</Badge>
+                      </div>
+                      <dl className="mt-3 grid grid-cols-3 gap-2 text-[12px]">
+                        <div><dt className="text-muted">Completions</dt><dd className="font-mono text-[15px] tnum">{c.stats.completions}</dd></div>
+                        <div><dt className="text-muted">Retained</dt><dd className="font-mono text-[15px] tnum">{c.stats.retained}</dd></div>
+                        <div><dt className="text-muted">Budget left</dt><dd className="font-mono text-[15px] tnum">{fmtToken(c.stats.available)}</dd></div>
+                      </dl>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
                   <tr className="text-left text-[12px] text-muted">
@@ -109,7 +133,7 @@ export default function DashboardPage() {
                     return (
                       <tr key={c.id} className="border-t border-line transition-colors hover:bg-sunken/50">
                         <td className="px-5 py-3.5">
-                          <Link href={`/dashboard/campaigns/${c.id}`} className="group inline-flex items-center gap-1 font-medium hover:text-brand">
+                          <Link href={`/dashboard/campaigns/${c.id}`} className="group inline-flex min-h-11 items-center gap-1 font-medium hover:text-brand md:min-h-0">
                             {v.title} <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
                           </Link>
                           <p className="text-[12px] text-muted">{v.action}</p>

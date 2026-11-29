@@ -56,7 +56,7 @@ export function ReturnArcs({
               <button
                 type="button"
                 aria-label={label}
-                className="group block rounded-md p-0.5 outline-offset-1 transition-transform duration-150 hover:-translate-y-0.5"
+                className="group block rounded-md p-1.5 outline-offset-1 transition-transform duration-150 hover:-translate-y-0.5"
                 onMouseEnter={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
                   const box = e.currentTarget.closest("ul")!.getBoundingClientRect();

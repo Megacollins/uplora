@@ -42,7 +42,7 @@ export function WalletButton() {
     };
   }, []);
 
-  if (!w.ready) return <div className="skeleton h-9 w-32" />;
+  if (!w.ready) return <div className="skeleton h-11 w-32 md:h-9" />;
 
   if (!w.address) {
     if (!w.installed)
@@ -51,13 +51,13 @@ export function WalletButton() {
           href={LINKS.qieWallet}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium hover:bg-sunken/50"
+          className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium whitespace-nowrap hover:bg-sunken/50 md:h-9"
         >
           <Wallet className="size-4" /> Get QIE Wallet
         </a>
       );
     return (
-      <Button size="sm" onClick={w.connect} loading={w.connecting}>
+      <Button size="sm" className="h-11 md:h-9" onClick={w.connect} loading={w.connecting}>
         {!w.connecting && <Wallet className="size-4" />} Connect wallet
       </Button>
     );
@@ -69,7 +69,7 @@ export function WalletButton() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface pr-2.5 pl-2.5 text-[13px] font-medium transition-colors hover:border-line-strong"
+        className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-surface pr-2.5 pl-2.5 text-[13px] font-medium transition-colors hover:border-line-strong md:h-9"
       >
         <span className={`size-2 rounded-full ${w.onQie ? "bg-success" : "bg-pending"}`} aria-hidden />
         <span className="font-mono tnum">{shortAddr(w.address)}</span>

@@ -80,7 +80,7 @@ export default function CampaignAdminPage() {
 
   return (
     <div>
-      <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink">
+      <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink">
         <ArrowLeft className="size-4" /> Dashboard
       </Link>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
@@ -93,10 +93,10 @@ export default function CampaignAdminPage() {
           <p className="mt-1 text-sm text-muted">{v.action} · {v.reward} QUSDC per user ({v.completionPct}/{100 - v.completionPct}) · return after {fmtDuration(c.retentionWindow)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a href={`/api/campaigns/${c.id}/export`} className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium hover:bg-sunken/50">
+          <a href={`/api/campaigns/${c.id}/export`} className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium hover:bg-sunken/50 md:h-9">
             <Download className="size-4" /> Export CSV
           </a>
-          <Link href={`/quests/${c.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium hover:bg-sunken/50">
+          <Link href={`/quests/${c.id}`} className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-[13px] font-medium hover:bg-sunken/50 md:h-9">
             View as user <ExternalLink className="size-3.5" />
           </Link>
         </div>
@@ -213,7 +213,7 @@ export default function CampaignAdminPage() {
               <tbody>
                 {participants.map((p) => (
                   <tr key={p.user} className="border-t border-line">
-                    <td className="px-5 py-3"><a href={explorerAddress(p.user)} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] hover:text-brand">{shortAddr(p.user)}</a></td>
+                    <td className="px-5 py-3"><a href={explorerAddress(p.user)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-[13px] hover:text-brand md:min-h-0">{shortAddr(p.user)}</a></td>
                     <td className="px-3 py-3 text-ink-2">{p.completedAt ? fmtDate(p.completedAt) : "—"}</td>
                     <td className="px-3 py-3">{p.returnedAt ? <span className="text-success">{fmtDate(p.returnedAt)}</span> : <span className="text-muted">Not yet</span>}</td>
                     <td className="px-5 py-3 text-right font-mono tnum">{fmtToken(p.paid)} QUSDC</td>

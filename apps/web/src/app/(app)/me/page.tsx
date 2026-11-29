@@ -82,7 +82,7 @@ export default function MePage() {
                   <span className="block truncate text-sm font-medium">{c.metadata?.title}</span>
                   <span className="text-[12px] text-muted">Retention reward still to unlock</span>
                 </span>
-                <Badge tone="pending">In progress</Badge>
+                <Badge tone="pending" className="whitespace-nowrap">In progress</Badge>
               </Link>
             ))}
           </div>
@@ -108,7 +108,7 @@ export default function MePage() {
                 </div>
                 <div className="text-right">
                   <p className="font-mono text-sm font-medium text-success tnum">+{fmtToken(x.amount)}</p>
-                  <a href={explorerTx(x.txHash)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-[12px] text-brand hover:underline">
+                  <a href={explorerTx(x.txHash)} target="_blank" rel="noopener noreferrer" className="-my-2 inline-flex min-h-11 min-w-11 items-center justify-end gap-0.5 text-[12px] text-brand hover:underline md:min-h-0">
                     Tx <ArrowUpRight className="size-3" />
                   </a>
                 </div>
