@@ -30,8 +30,6 @@ export function SiteFooter() {
         { label: "QIE Wallet", href: LINKS.qieWallet, ext: true },
         { label: "QIE ID", href: LINKS.qieId, ext: true },
         { label: "QIEDex", href: LINKS.qieDex, ext: true },
-        { label: "QIE on X", href: LINKS.qieX, ext: true },
-        { label: "QIE on Telegram", href: LINKS.qieTelegram, ext: true },
       ],
     },
     {
