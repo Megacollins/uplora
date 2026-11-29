@@ -68,11 +68,11 @@ export function HeroArcs() {
         aria-hidden
       />
       <div className="card overflow-hidden">
-        <div className="grid items-stretch lg:grid-cols-[1.12fr_1fr]">
-          <div className="flex items-center justify-center border-b border-line bg-[radial-gradient(circle_at_50%_50%,var(--color-lavender)_0%,transparent_62%)] px-4 py-8 sm:px-10 lg:border-r lg:border-b-0 lg:py-10">
+        <div className="grid items-stretch lg:grid-cols-[1fr_1.05fr]">
+          <div className="flex items-center justify-center border-b border-line bg-[radial-gradient(circle_at_50%_50%,var(--color-lavender)_0%,transparent_62%)] px-4 py-6 sm:px-8 lg:border-r lg:border-b-0 lg:py-7">
             <OrbitDisplay participants={data?.participants} loading={!loaded} />
           </div>
-          <div className="flex flex-col justify-center px-6 py-8 text-left sm:px-10 lg:py-10">
+          <div className="flex flex-col justify-center px-6 py-7 text-left sm:px-9 lg:py-7">
             <p className="inline-flex items-center gap-2 text-[12px] font-medium text-ink-2">
               <span className="relative flex size-2" aria-hidden>
                 <span className="absolute inset-0 animate-ping rounded-full bg-success/50 [animation-duration:2.4s]" />
@@ -80,11 +80,11 @@ export function HeroArcs() {
               </span>
               Participants on QIE Mainnet
             </p>
-            <h3 className="mt-4 font-display text-[32px] leading-[1.06] text-balance sm:text-[38px]">
+            <h3 className="mt-3 font-display text-[28px] leading-[1.06] text-balance sm:text-[32px]">
               Every point is a real wallet. <em className="text-brand">Violet ones came back.</em>
             </h3>
 
-            <dl className="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+            <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
               {legend.map((it) => (
                 <div key={it.k} className="bg-surface px-4 py-3.5">
                   <dt className="flex items-center gap-1.5 text-[12px] text-muted">
@@ -109,7 +109,7 @@ export function HeroArcs() {
               </div>
             </div>
 
-            <p className="mt-6 text-[12px] leading-[1.6] text-muted">
+            <p className="mt-4 text-[12px] leading-[1.6] text-muted">
               Read live from UploraEscrow claim events. Hover or tab to a point to see the wallet, the dApp and how long it took to come back.
             </p>
           </div>

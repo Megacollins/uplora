@@ -83,7 +83,7 @@ export function OrbitDisplay({ participants, loading }: { participants: Particip
 
   if (loading) {
     return (
-      <div className="relative mx-auto aspect-square w-full max-w-[460px]" aria-label="Loading participants">
+      <div className="relative mx-auto aspect-square w-full max-w-[340px]" aria-label="Loading participants">
         <svg viewBox="0 0 520 520" className="size-full">
           <Rings count={3} />
           <circle cx={C} cy={C} r={44} fill="var(--color-sunken)" className="animate-pulse" />
@@ -94,8 +94,8 @@ export function OrbitDisplay({ participants, loading }: { participants: Particip
 
   if (nodes.length === 0) {
     return (
-      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center">
-        <svg viewBox="0 0 520 520" className="aspect-square w-full max-w-[360px]" aria-hidden>
+      <div className="mx-auto flex w-full max-w-[340px] flex-col items-center">
+        <svg viewBox="0 0 520 520" className="aspect-square w-full max-w-[260px]" aria-hidden>
           <Rings count={3} />
           {/* an open seat on the inner orbit, waiting for the first participant */}
           <g className="orbit-spin-slow">
@@ -105,7 +105,7 @@ export function OrbitDisplay({ participants, loading }: { participants: Particip
           <Core empty />
         </svg>
         <div className="mt-2 flex flex-col items-center text-center">
-          <p className="font-display text-[28px] leading-none">
+          <p className="font-display text-[24px] leading-none">
             The first orbit is <em className="text-brand">open.</em>
           </p>
           <p className="mt-2.5 max-w-[300px] text-[13px] leading-[1.55] text-muted">No returns yet. Complete a quest and your wallet takes the first seat.</p>
@@ -118,7 +118,7 @@ export function OrbitDisplay({ participants, loading }: { participants: Particip
   }
 
   return (
-    <div ref={wrap} className="orbit relative mx-auto aspect-square w-full max-w-[460px]">
+    <div ref={wrap} className="orbit relative mx-auto aspect-square w-full max-w-[340px]">
       <svg viewBox="0 0 520 520" className="size-full overflow-visible" role="group" aria-label={`${nodes.length} participants`}>
         <defs>
           <linearGradient id="orbit-trail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="520">
