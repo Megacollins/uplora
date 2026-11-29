@@ -24,6 +24,4 @@ export const LINKS = {
   qieWallet: "https://www.qiewallet.me/",
   qieId: "https://id.qie.digital/",
   qieDex: "https://www.dex.qie.digital/",
-  qieX: "https://x.com/qieblockchain",
-  qieTelegram: "https://t.me/HovRonQiblockchain",
 } as const;
