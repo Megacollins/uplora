@@ -22,7 +22,6 @@ export function SiteFooter() {
       links: [
         { label: "Docs", href: "/docs" },
         { label: "GitHub", href: LINKS.github, ext: true },
-        ...(escrow ? [{ label: "QIE Explorer: escrow", href: explorerAddress(escrow), ext: true }] : []),
       ],
     },
     {
@@ -31,14 +30,14 @@ export function SiteFooter() {
         { label: "QIE Wallet", href: LINKS.qieWallet, ext: true },
         { label: "QIE ID", href: LINKS.qieId, ext: true },
         { label: "QIEDex", href: LINKS.qieDex, ext: true },
+        { label: "QIE on X", href: LINKS.qieX, ext: true },
+        { label: "QIE on Telegram", href: LINKS.qieTelegram, ext: true },
       ],
     },
     {
       title: "Community",
       links: [
         { label: "Uplora on X (@UploraApp)", href: LINKS.uploraX, ext: true },
-        { label: "QIE on X", href: LINKS.qieX, ext: true },
-        { label: "QIE on Telegram", href: LINKS.qieTelegram, ext: true },
       ],
     },
   ];
