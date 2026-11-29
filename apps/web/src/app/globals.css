@@ -150,6 +150,77 @@
   transform: none;
 }
 
+/* participant orbit: slow rotation, pauses on hover/focus; nodes and rings ease in once */
+.orbit-spin,
+.orbit-spin-rev,
+.orbit-spin-slow {
+  transform-box: view-box;
+  transform-origin: 260px 260px;
+  animation: orbit-rot 120s linear infinite;
+}
+.orbit-spin-rev {
+  animation-direction: reverse;
+}
+.orbit-spin-slow {
+  animation-duration: 40s;
+}
+.orbit:hover .orbit-spin,
+.orbit:hover .orbit-spin-rev,
+.orbit:focus-within .orbit-spin,
+.orbit:focus-within .orbit-spin-rev {
+  animation-play-state: paused;
+}
+@keyframes orbit-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-ring {
+  transform-box: view-box;
+  transform-origin: 260px 260px;
+  animation: orbit-ring-in 700ms var(--ease-out) both;
+}
+@keyframes orbit-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.orbit-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-node-in 500ms var(--ease-out) both;
+}
+@keyframes orbit-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+.orbit-focus {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.orbit-node:hover .orbit-focus,
+.orbit-node:focus-visible .orbit-focus {
+  opacity: 1;
+}
+.orbit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-pulse 3.2s var(--ease-out) infinite;
+}
+@keyframes orbit-pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.18;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
 /* progress bars fill when their section comes into view */
 .bar-fill {
   transform: scaleX(0);
@@ -189,6 +260,14 @@
     stroke-dashoffset: 0;
   }
   .ticker-track {
+    animation: none;
+  }
+  .orbit-spin,
+  .orbit-spin-rev,
+  .orbit-spin-slow,
+  .orbit-ring,
+  .orbit-node,
+  .orbit-pulse {
     animation: none;
   }
   .ticker {

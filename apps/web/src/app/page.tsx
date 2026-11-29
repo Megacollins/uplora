@@ -58,7 +58,7 @@ export default function Landing() {
             </div>
             <EscrowTrustLine />
           </div>
-          <div className="mx-auto mt-14 max-w-[880px]">
+          <div className="mx-auto mt-16 max-w-5xl">
             <HeroArcs />
           </div>
         </section>

@@ -9,9 +9,15 @@ import type { ParticipantJson } from "@/lib/queries";
 export function ReturnFeed({ feed }: { feed: ParticipantJson[] | null | undefined }) {
   if (!feed || feed.length === 0) {
     return (
-      <div className="flex items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3.5 text-[13px] text-muted">
-        <Repeat2 className="size-4 text-faint" strokeWidth={1.5} aria-hidden />
-        No returns yet. Be the first.
+      <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line-strong bg-surface/60 px-5 py-4 text-center sm:flex-row sm:gap-4">
+        <span className="relative grid size-8 place-items-center rounded-full bg-lavender text-brand" aria-hidden>
+          <Repeat2 className="size-4" strokeWidth={1.5} />
+          <span className="absolute inset-0 animate-ping rounded-full border border-brand/30 [animation-duration:3s]" />
+        </span>
+        <p className="text-[13px] text-ink-2">
+          <span className="font-medium">No returns yet. Be the first.</span>{" "}
+          <span className="text-muted">Each user who comes back appears here, live.</span>
+        </p>
       </div>
     );
   }
